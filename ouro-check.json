@@ -1,0 +1,15 @@
+{
+  "walks": [
+    {
+      "surface": "site",
+      "flow": "land on an address this site does not have, and get somewhere useful",
+      "seats": {
+        "a new person": "GitHub's stock page said nothing about whose site this is and led to GitHub's help. This one says what happened and has one way on, which opens ouroboros.bot.",
+        "someone on a screen reader or a keyboard": "One heading, one sentence and one link; the first Tab lands on the link and draws its ring.",
+        "someone with text at 200%": "Nothing runs off the side at 390 wide; the button's words wrap inside it."
+      },
+      "copy": [{ "where": "the button", "candidates": ["Home", "Back to safety", "Go to ouroboros.bot"], "chosen": "Go to ouroboros.bot" }],
+      "walked": ["walks/not-found.png", "walks/not-found-large-text.png"]
+    }
+  ]
+}
