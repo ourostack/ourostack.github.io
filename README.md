@@ -4,6 +4,7 @@ Forwards Pages addresses that a repository rename would otherwise break. GitHub 
 
 - `/gatefold/`, `/gatefold/privacy/` and `/gatefold/support/` go to [Anyhoo](https://github.com/ourostack/anyhoo). Anyhoo 1.0's App Store listing links to them, so keep them for as long as any released version does.
 - `/` goes to [ouroboros.bot](https://ouroboros.bot/).
+- `/mehen/` is a small game in one file, with nothing to build or update. It isn't on Ouro UI on purpose: it's a picture book, not an app.
 
 Any other address gets `404.html`, a page on [Ouro UI](https://ui.ouroboros.bot/docs/static-css/). `ouro/` holds its files, which Ouro Current updates, so leave them as they are.
 

@@ -8,8 +8,43 @@
         "someone on a screen reader or a keyboard": "One heading, one sentence and one link; the first Tab lands on the link and draws its ring.",
         "someone with text at 200%": "Nothing runs off the side at 390 wide; the button's words wrap inside it."
       },
-      "copy": [{ "where": "the button", "candidates": ["Home", "Back to safety", "Go to ouroboros.bot"], "chosen": "Go to ouroboros.bot" }],
-      "walked": ["walks/not-found.png", "walks/not-found-large-text.png"]
+      "copy": [
+        {
+          "where": "the button",
+          "candidates": [
+            "Home",
+            "Back to safety",
+            "Go to ouroboros.bot"
+          ],
+          "chosen": "Go to ouroboros.bot"
+        }
+      ],
+      "walked": [
+        "walks/not-found.png",
+        "walks/not-found-large-text.png"
+      ]
+    },
+    {
+      "surface": "mehen",
+      "flow": "open the link with no explanation, wake the snake, play a game and read his rules at the end",
+      "seats": {
+        "a new person": "The first screen has one button. Someone shown it with no explanation said it was a snake board game with lost rules, finished it, and said the middle went on too long, so the track is now five spaces shorter.",
+        "someone on a screen reader or a keyboard": "What the snake says is announced as it changes; every choice is a button, and so is his nose."
+      },
+      "copy": [
+        {
+          "where": "above the two answers",
+          "candidates": [
+            "You decide",
+            "Make up a rule",
+            "He’ll believe whatever you say."
+          ],
+          "chosen": "He’ll believe whatever you say."
+        }
+      ],
+      "walked": [
+        "walks/mehen-first-move.png"
+      ]
     }
   ]
 }
