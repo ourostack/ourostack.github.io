@@ -270,7 +270,7 @@ function finish() {
   setTimeout(() => { $('[data-wave]').style.transform = 'rotate(-150deg)'; }, calm.matches ? 0 : 1300);
   $('#paws').style.visibility = 'hidden';
   scene.setAttribute('aria-label', 'The Sun is up. The whole family is standing and looking at you, and the one in the tree is waving');
-  tell('<h2 tabindex="-1">Same Sun.</h2><p>On its way down in the Kalahari, up for you.<br>We’re off to bed. Your watch now.</p><button class="quiet" id="true">Is any of this true?</button>');
+  tell('<h2 tabindex="-1">Same Sun.</h2><p>On its way down in the Kalahari,<br>on its way up for you.<br>We’re off to bed. Your watch now.</p><button class="quiet" id="true">Is any of this true?</button>');
   say.querySelector('h2').focus({preventScroll: true});
   $('#true').onclick = truth;
 }
