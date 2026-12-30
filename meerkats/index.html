@@ -59,13 +59,18 @@ a{color:inherit}
 #whale.on{transform:none}
 #stars{transition:transform 7s cubic-bezier(.4,0,.3,1),opacity 1.8s}
 #stars.go{transform:translateX(-46px)}
-#sun{transform:translateY(105px);transition:transform 2.8s cubic-bezier(.2,.7,.3,1)}
-#warm,#day,#lit{opacity:0;transition:opacity 2.2s ease}
+/* the light follows their day: --d goes from 0 (dawn) to 1 (day), then .done is sunset */
+#sun{transform:translateY(-34px);opacity:0;transition:transform 3s cubic-bezier(.3,.3,.3,1),opacity .9s ease .3s}
+#warm,#day,#dusk,#lit{opacity:0;transition:opacity 2.2s ease}
+#day{opacity:var(--d,0)}
+#stars{opacity:calc(1 - var(--d,0)*1.25)}
 #warm.on{opacity:1}
-.done #sun{transform:none}
-.done #day,.done #lit{opacity:1}
-.done #stars,.done #meteors,.done #notes{opacity:0}
-.done #meteors,.done #notes{transition:opacity 2s}
+.done #sun{transform:none;opacity:1}
+.done #dusk,.done #lit{opacity:1}
+.done #stars,.done #meteors,.done #notes,.done #venus,.done #warm{opacity:0}
+.done #meteors,.done #notes,.done #venus,.done #stars{transition:opacity .5s}
+.done #dusk,.done #lit,.done #warm{transition-duration:1.2s}
+.done:not(.told) #say.in>*{animation:in .8s ease .7s both}
 #bum,#peek{transition:transform .9s cubic-bezier(.4,.1,.3,1)}
 #peek{transform:translateY(100px)}
 .up #bum{transform:translateY(74px)}
@@ -82,10 +87,11 @@ a{color:inherit}
 <main id="page">
 <header><h1 id="top">Your night is a meerkat’s morning.</h1><p id="sub">While you slept, this lot kept watch.</p></header>
 <div id="stage">
-<svg id="scene" viewBox="0 0 466 392" preserveAspectRatio="xMidYMax meet" role="group" aria-label="A family of meerkats on a red sand dune before sunrise">
+<svg id="scene" viewBox="0 0 466 392" preserveAspectRatio="xMidYMax meet" role="group" aria-label="A family of meerkats on a red sand dune at dawn">
 <defs>
 <linearGradient id="night" gradientUnits="userSpaceOnUse" x1="0" y1="-190" x2="0" y2="200"><stop offset="0" stop-color="#191f49"/><stop offset=".45" stop-color="#2f2f68"/><stop offset=".68" stop-color="#7a4a7c"/><stop offset=".84" stop-color="#d9786a"/><stop offset="1" stop-color="#ffc777"/></linearGradient>
-<linearGradient id="morning" gradientUnits="userSpaceOnUse" x1="0" y1="-190" x2="0" y2="200"><stop offset="0" stop-color="#275a87"/><stop offset=".42" stop-color="#3f7ba3"/><stop offset=".72" stop-color="#a9c3b8"/><stop offset=".88" stop-color="#ffdc97"/><stop offset="1" stop-color="#ffc55f"/></linearGradient>
+<linearGradient id="morning" gradientUnits="userSpaceOnUse" x1="0" y1="-190" x2="0" y2="200"><stop offset="0" stop-color="#1f4f7c"/><stop offset=".48" stop-color="#2d6793"/><stop offset=".7" stop-color="#5593b3"/><stop offset=".88" stop-color="#b5d0c9"/><stop offset="1" stop-color="#f6e3b4"/></linearGradient>
+<linearGradient id="sunset" gradientUnits="userSpaceOnUse" x1="0" y1="-190" x2="0" y2="200"><stop offset="0" stop-color="#43264f"/><stop offset=".25" stop-color="#76304f"/><stop offset=".5" stop-color="#a5443f"/><stop offset=".68" stop-color="#da6538"/><stop offset=".85" stop-color="#f59443"/><stop offset="1" stop-color="#ffc05c"/></linearGradient>
 <radialGradient id="glow" gradientUnits="userSpaceOnUse" cx="233" cy="190" r="300"><stop offset="0" stop-color="#ffe3a0" stop-opacity=".85"/><stop offset=".5" stop-color="#ffb36b" stop-opacity=".3"/><stop offset="1" stop-color="#ffb36b" stop-opacity="0"/></radialGradient>
 <linearGradient id="far" gradientUnits="userSpaceOnUse" x1="0" y1="165" x2="0" y2="250"><stop offset="0" stop-color="#a94a3d"/><stop offset="1" stop-color="#bf5b3c"/></linearGradient>
 <linearGradient id="mid" gradientUnits="userSpaceOnUse" x1="0" y1="200" x2="0" y2="300"><stop offset="0" stop-color="#d06f3f"/><stop offset="1" stop-color="#dd8a4f"/></linearGradient>
@@ -93,19 +99,20 @@ a{color:inherit}
 <linearGradient id="fur" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#a87849"/><stop offset=".3" stop-color="#cf9f68"/><stop offset=".7" stop-color="#d6a870"/><stop offset="1" stop-color="#a97a4c"/></linearGradient>
 <linearGradient id="belly" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f3dcb4"/><stop offset="1" stop-color="#dfb884"/></linearGradient>
 <radialGradient id="skull" cx=".5" cy=".42" r=".62"><stop offset="0" stop-color="#e6c493"/><stop offset=".65" stop-color="#d3a56d"/><stop offset="1" stop-color="#b08150"/></radialGradient>
-<linearGradient id="litg" gradientUnits="userSpaceOnUse" x1="0" y1="185" x2="0" y2="300"><stop offset="0" stop-color="#ffdf8f" stop-opacity="0"/><stop offset="1" stop-color="#ffdf8f" stop-opacity=".16"/></linearGradient>
+<linearGradient id="litg" gradientUnits="userSpaceOnUse" x1="0" y1="185" x2="0" y2="300"><stop offset="0" stop-color="#ff9a4a" stop-opacity="0"/><stop offset="1" stop-color="#ff9a4a" stop-opacity=".2"/></linearGradient>
 <radialGradient id="halo"><stop offset="0" stop-color="#fffbe6"/><stop offset=".18" stop-color="#fff3c4" stop-opacity=".85"/><stop offset="1" stop-color="#fff3c4" stop-opacity="0"/></radialGradient>
 </defs>
 
 <g id="sky">
 <rect x="-2400" y="-2600" width="5300" height="2900" fill="url(#night)"/>
 <rect id="day" x="-2400" y="-2600" width="5300" height="2900" fill="url(#morning)"/>
+<rect id="dusk" x="-2400" y="-2600" width="5300" height="2900" fill="url(#sunset)"/>
 <g id="stars" fill="#fff6df"></g>
 <rect id="warm" x="-300" y="-150" width="1066" height="420" fill="url(#glow)"/>
 <g id="meteors" fill="none" stroke="#fff6df" stroke-linecap="round"><path class="met" stroke-width="2.2" d="M262 34 L166 88"/><path class="met m2" stroke-width="1.6" d="M322 52 L244 98"/><path class="met m3" stroke-width="1.4" d="M158 24 L98 58"/></g>
 <g id="venus" class="show"><circle cx="38" cy="62" r="25" fill="url(#halo)"/><path fill="#fffdf0" d="M38 44Q39.300 60.700 56 62Q39.300 63.300 38 80Q36.700 63.300 20 62Q36.700 60.700 38 44Z"/><circle cx="38" cy="62" r="4.600" fill="#fff"/></g>
 <g id="notes" fill="#fff3dc" stroke="#fff3dc" stroke-linecap="round" stroke-width="2"><g class="note"><ellipse cx="399" cy="43" rx="4.400" ry="3.300" transform="rotate(-20 399 43)"/><path fill="none" d="M403 42V27Q405 32 410 33"/></g><g class="note n2"><ellipse cx="421" cy="20" rx="4" ry="3" transform="rotate(-20 421 20)"/><path fill="none" d="M424.600 19V5Q427 10 431 11"/></g><g transform="translate(46 34)"><g class="note n3"><ellipse cx="398" cy="1" rx="3.600" ry="2.700" transform="rotate(-20 398 1)"/><path fill="none" d="M401.300 0V-13Q403 -8 407 -7"/></g></g></g>
-<g id="sun"><circle cx="233" cy="183" r="92" fill="#ffe7a6" opacity=".35"/><circle cx="233" cy="183" r="64" fill="#fff0b8"/></g>
+<g id="sun"><circle cx="116" cy="160" r="86" fill="#ffd27a" opacity=".3"/><circle cx="116" cy="160" r="56" fill="#ffe08c"/></g>
 </g>
 
 <g id="whale"><g transform="translate(240 197)"><path fill="#4b5470" d="M-7 8C-6-8-8-20-13-28C-24-29-37-35-42-46C-29-48-14-45-4-33C2-46 16-52 30-50C28-38 17-30 5-27C3-18 5-6 9 8Z"/><path fill="none" stroke="#6d7893" stroke-width="2" stroke-linecap="round" d="M-34-43C-24-41-14-37-8-30M23-46C15-43 7-37 3-30"/><g fill="#a9b0bd"><circle cx="-4" cy="-14" r="1.700"/><circle cx="1" cy="-7" r="1.300"/><circle cx="-2" cy="-21" r="1.100"/><circle cx="-24" cy="-38" r="1.200"/></g></g></g>
@@ -200,7 +207,7 @@ const mob = [
   art: () => `<g transform="scale(1.350)"><path fill="#5f2e2a" d="M-21 84C-8 76-7 34-20 10C-28 2-42 0-52-10L-49-13C-38-6-28-5-19-1C-6 1 8 1 20-2C30-8 34-20 44-28L47-25C41-16 36-4 26 4C14 14 9 72 24 84Q0 89-21 84Z"/><path d="M-3 70C0 50-2 28-10 12M6 70C6 46 8 26 14 10" fill="none" stroke="#8a4a3a" stroke-width="2" stroke-linecap="round"/></g><g class="rise" data-down="7">${stand({wave: 1, tail: -1})}</g>`,
   h: 'All quiet, so I’m singing.', p: 'Short, soft notes mean it’s safe, and the others can keep eating. It’s called the watchman’s song. I ate first. I don’t do this hungry.', hit: () => $('#notes').classList.add('on')},
  {id: 'stars', layer: 'back', x: 184, y: 256, s: .7, t: .7, u: 1, after: [.15, .7], box: [-46, -160, 92, 180], name: 'The one looking straight up',
-  art: () => burrow(stand({arms: [[-5, -58], [6, -56]]}), 46), h: 'Shooting stars on the way.', p: 'The Quadrantids. Look up before dawn on Monday, January 4. There’ll be hardly any Moon. The best may be over by then, but I’m looking anyway.', hit: () => $('#meteors').classList.add('on')},
+  art: () => burrow(stand({arms: [[-5, -58], [6, -56]]}), 46), h: 'Shooting stars on the way.', p: 'The Quadrantids peak on Sunday evening, January 3. Look before dawn on Monday, when they’re higher up. There should still be a few.', hit: () => $('#meteors').classList.add('on')},
  {id: 'whale', layer: 'back', x: 306, y: 258, s: .72, t: .95, u: 0, after: [-.35, .1], box: [-46, -160, 92, 180], name: 'The one staring at the horizon',
   art: () => burrow(stand({arms: [[-13, -60], [12, -60]], fat: 1.12, wide: 1.07, tail: -1}), 52), h: 'Whales. Gray ones.', p: 'They’re swimming south down the Pacific coast right now, to the warm water where their babies are born. I can’t actually see the sea from here.', hit: () => $('#whale').classList.add('on')},
  {id: 'venus', layer: 'front', x: 50, y: 292, s: .84, t: -.55, u: .9, after: [-.1, .4], box: [-46, -160, 92, 182], name: 'The one watching the sky on the left',
@@ -219,7 +226,7 @@ const mob = [
  {id: 'pup', layer: 'front', x: 122, y: 366, s: .84, t: .8, u: -.35, after: [.45, -.2], box: [-42, -156, 122, 172], name: 'The grown-up with the little one',
   art: () => `${shade(40, 6)}<g class="rise" data-down="0">${stand({arms: [[-9, -56], [15, -58]], tail: -1})}</g>
    <g transform="translate(56 6) scale(.52)" id="pupg" style="--t:-.7;--u:.7">${shade(34)}${stand({arms: [[-8, -56], [7, -66]], wide: 1.22, fat: 1.12, mop: 1})}<g id="stick" class="arm" style="transform-origin:16px -88px;transform:translate(0px,34px)"><path d="M-22-60L40-78M18-72l10 9M30-75l8-10" fill="none" stroke="#5b2f22" stroke-width="5" stroke-linecap="round"/><path d="M4-70l8 9M9-72l8 9" stroke="#c99a63" stroke-width="5" stroke-linecap="round"/></g></g>`,
-  h: 'The little one caught a scorpion!', p: 'It’s a stick. We’re all very proud. Next come real ones, with the stings taken off first. That’s how we teach.', hit: () => { $('#pupg').style.setProperty('--t', 0); $('#stick').style.transform = 'translate(0px,-14px) rotate(-8deg)'; }},
+  h: 'The little one caught a scorpion!', p: 'It’s a stick. We’re all very proud. Next, real scorpions, with the stings taken off first. That’s how we teach.', hit: () => { $('#pupg').style.setProperty('--t', 0); $('#stick').style.transform = 'translate(0px,-14px) rotate(-8deg)'; }},
  {id: 'sun', layer: 'front', x: 268, y: 374, s: .92, t: .35, u: .55, after: [0, .1], box: [-52, -130, 104, 140], name: 'The one sitting down, tummy out',
   art: () => `${shade(52)}<g class="rise" data-down="0">${sit()}</g>`, h: 'The light’s coming back.', p: 'Your sunsets have been getting later since mid‑December. Only by a minute or so a day, but I’ve got the tummy out already.', hit: () => $('#warm').classList.add('on')},
 ];
@@ -256,7 +263,7 @@ function tap(m) {
   m.el.querySelectorAll('[data-down]').forEach(r => r.style.transform = 'none');
   look(m, 0, 0); clearTimeout(m.wait);
   m.wait = setTimeout(() => { if (!page.classList.contains('done')) look(m, ...m.after); }, 5200);
-  if (fresh) { m.hit(); $('#paws').children[seen.size - 1].classList.add('on'); m.btn.setAttribute('aria-label', m.name + ', heard'); }
+  if (fresh) { m.hit(); $('#paws').children[seen.size - 1].classList.add('on'); page.style.setProperty('--d', (seen.size / mob.length).toFixed(2)); m.btn.setAttribute('aria-label', m.name + ', heard'); }
   const all = seen.size === mob.length;
   tell(`<h2 tabindex="-1">${m.h}</h2><p>${m.p}<span class="vh"> ${seen.size} of ${mob.length}.</span></p>${all ? '<button id="end">That’s everyone</button>' : ''}`);
   if (all) $('#end').onclick = finish;
@@ -264,20 +271,21 @@ function tap(m) {
 
 function finish() {
   page.classList.add('done');
-  $('#top').textContent = 'All clear.'; $('#sub').textContent = '';
+  $('#top').textContent = 'All clear.'; $('#sub').textContent = 'That’s our day nearly done.';
   mob.forEach((m, i) => { clearTimeout(m.wait); setTimeout(() => look(m, 0, .05), calm.matches ? 0 : 150 + i * 130); });
   $('#pupg').style.setProperty('--u', 0);
   setTimeout(() => { $('[data-wave]').style.transform = 'rotate(-150deg)'; }, calm.matches ? 0 : 1300);
   $('#paws').style.visibility = 'hidden';
-  scene.setAttribute('aria-label', 'The Sun is up. The whole family is standing and looking at you, and the one in the tree is waving');
+  scene.setAttribute('aria-label', 'Sunset. The Sun is sinking behind a tree on the horizon. The whole family is looking at you, and the one in the tree is waving');
   tell('<h2 tabindex="-1">Same Sun.</h2><p>On its way down in the Kalahari,<br>on its way up for you.<br>We’re off to bed. Your watch now.</p><button class="quiet" id="true">Is any of this true?</button>');
   say.querySelector('h2').focus({preventScroll: true});
   $('#true').onclick = truth;
 }
 
 function truth() {
+  page.classList.add('told');
   const a = (u, t) => `<a href="${u}" target="_blank" rel="noopener">${t}</a>`;
-  tell(`<h2 tabindex="-1">Nearly all of it.</h2><p>${a('https://www.nature.com/articles/srep44436', 'The song')}, ${a('https://scienceinschool.org/article/2008/meerkats/', 'eating first')}, ${a('https://pmc.ncbi.nlm.nih.gov/articles/PMC2587792/', 'the lessons')}, ${a('https://earthsky.org/astronomy-essentials/venus-before-sunrise-greatest-elongation/', 'Venus')}, ${a('https://www.timeanddate.com/news/astronomy/quadrantid-meteor-shower-2027', 'the shooting stars')}, ${a('https://www.fisheries.noaa.gov/west-coast/science-data/gray-whales-eastern-north-pacific', 'the whales')}, the half a million miles and the later sunsets are real.</p><p>The stick, we made up. Also the talking.</p>`);
+  tell(`<h2 tabindex="-1">Nearly all of it.</h2><p>${a('https://www.nature.com/articles/srep44436', 'The song')}, ${a('https://scienceinschool.org/article/2008/meerkats/', 'eating first')}, ${a('https://pmc.ncbi.nlm.nih.gov/articles/PMC2587792/', 'the lessons')}, ${a('https://earthsky.org/astronomy-essentials/venus-before-sunrise-greatest-elongation/', 'Venus')}, ${a('https://www.timeanddate.com/news/astronomy/quadrantid-meteor-shower-2027', 'the shooting stars')}, ${a('https://www.fisheries.noaa.gov/west-coast/science-data/gray-whales-eastern-north-pacific', 'the whales')}, ${a('https://nssdc.gsfc.nasa.gov/planetary/factsheet/planet_table_british.html', 'the half a million miles')} and ${a('https://earthsky.org/tonight/earliest-sunset-today-but-not-shortest-day/', 'the later sunsets')} are real.</p><p>The stick, we made up. Also the talking.</p>`);
   say.querySelector('h2').focus({preventScroll: true});
 }
 
