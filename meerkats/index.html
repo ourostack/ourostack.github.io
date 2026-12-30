@@ -13,7 +13,7 @@
 <style>
 :root{--ink:#35180d;--cream:#fff3dc;--sand:#efb679}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html{background:var(--sand);-webkit-text-size-adjust:100%;text-size-adjust:100%}
+html{background:var(--sand) linear-gradient(#1d2350 50%,#efb679 50%);-webkit-text-size-adjust:100%;text-size-adjust:100%}
 body{margin:0;color:var(--ink);font:1.125rem/1.36 ui-serif,"New York","Iowan Old Style",Georgia,serif;touch-action:manipulation}
 main{position:relative;overflow:hidden;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;
  padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
@@ -22,7 +22,7 @@ h1{font-size:1.6rem;line-height:1.18;font-weight:600;margin:0;text-wrap:balance;
 header p{margin:6px 0 0;font-size:1.125rem;text-wrap:balance}
 #stage{position:relative;z-index:1;flex:1 1 0;min-height:310px;display:flex}
 #scene{display:block;width:100%;height:100%;overflow:visible;position:absolute;inset:0}
-#say{position:relative;z-index:2;text-align:center;padding:4px 26px 0;min-height:182px;max-width:33rem;width:100%;margin:0 auto}
+#say{position:relative;z-index:2;text-align:center;padding:12px 26px 0;min-height:182px;max-width:33rem;width:100%;margin:0 auto}
 h2{font-size:1.34rem;line-height:1.2;margin:0 0 5px;font-weight:650;text-wrap:balance}
 #say p{margin:0;text-wrap:pretty}
 #say h2:focus{outline:none}
@@ -38,9 +38,9 @@ a{color:inherit}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 
 /* the mob */
-.m{cursor:pointer;outline:none}
-.m .ring{fill:none;stroke:none}
-.m:focus-visible .ring{stroke:#fff3dc;stroke-width:3;stroke-dasharray:7 6}
+.m{cursor:pointer}
+.ring{outline:none}
+.ring:focus-visible{outline:3px dashed #fff3dc;outline-offset:-2px;border-radius:18px}
 .rise{transition:transform 1.1s cubic-bezier(.3,.9,.35,1)}
 .f{transition:transform 1.5s cubic-bezier(.45,.05,.3,1);transform:translate(calc(var(--t)*var(--k)*1px),calc(var(--u)*var(--k)*-.42px))}
 .head{transition:transform 1.5s cubic-bezier(.45,.05,.3,1);transform:rotate(calc(var(--t)*var(--u)*-7deg));transform-origin:0 -108px}
@@ -72,7 +72,7 @@ a{color:inherit}
 .up #peek{transform:none;transition-delay:.75s}
 .up.m-dig .spray{opacity:0}
 .spray{transition:opacity .5s}
-@media (max-width:420px){#say{padding:2px 16px 0}button{margin-top:5px}}
+@media (max-width:420px){#say{padding:12px 16px 0}button{margin-top:5px}}
 @media (min-width:700px) and (min-height:600px){h1{font-size:2rem}header{padding-top:30px}}
 @media (prefers-reduced-motion:reduce){*,*:before,*:after{transition-duration:.01s!important;transition-delay:0s!important;animation:none!important}}
 @media (forced-colors:active){button{border:1px solid}}
@@ -227,10 +227,11 @@ const mob = [
 const NS = 'http://www.w3.org/2000/svg', seen = new Set();
 for (const m of mob) {
   const g = m.el = document.createElementNS(NS, 'g');
-  g.setAttribute('class', 'm m-' + m.id); g.setAttribute('role', 'button'); g.setAttribute('tabindex', 0); g.setAttribute('aria-label', m.name);
+  g.setAttribute('class', 'm m-' + m.id);
   g.setAttribute('transform', `translate(${m.x} ${m.y}) scale(${m.s})`);
   const [x, y, w, h] = m.box;
-  g.innerHTML = `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="22" fill="transparent"/>${m.art()}<rect class="ring" x="${x}" y="${y}" width="${w}" height="${h}" rx="22"/>`;
+  g.innerHTML = `${m.art()}<rect class="ring" role="button" tabindex="0" aria-label="${m.name}" x="${x}" y="${y}" width="${w}" height="${h}" rx="22" fill="transparent"/>`;
+  m.btn = g.querySelector('.ring');
   g.querySelectorAll('[data-down]').forEach(r => r.style.transform = `translateY(${r.dataset.down}px)`);
   look(m, m.t, m.u);
   g.addEventListener('click', () => tap(m));
@@ -255,7 +256,7 @@ function tap(m) {
   m.el.querySelectorAll('[data-down]').forEach(r => r.style.transform = 'none');
   look(m, 0, 0); clearTimeout(m.wait);
   m.wait = setTimeout(() => { if (!page.classList.contains('done')) look(m, ...m.after); }, 5200);
-  if (fresh) { m.hit(); $('#paws').children[seen.size - 1].classList.add('on'); m.el.setAttribute('aria-label', m.name + ', heard'); }
+  if (fresh) { m.hit(); $('#paws').children[seen.size - 1].classList.add('on'); m.btn.setAttribute('aria-label', m.name + ', heard'); }
   const all = seen.size === mob.length;
   tell(`<h2 tabindex="-1">${m.h}</h2><p>${m.p}<span class="vh"> ${seen.size} of ${mob.length}.</span></p>${all ? '<button id="end">That’s everyone</button>' : ''}`);
   if (all) $('#end').onclick = finish;
