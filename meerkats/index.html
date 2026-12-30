@@ -1,0 +1,298 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>The lookouts</title>
+<meta name="description" content="They kept watch while you slept. They've each spotted something.">
+<meta property="og:title" content="The lookouts">
+<meta property="og:description" content="They kept watch while you slept. They've each spotted something.">
+<meta name="theme-color" content="#1d2350">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231d2350'/%3E%3Cpath d='M6 17C6 8 11 5 16 5s10 3 10 12-5 11-10 11S6 26 6 17Z' fill='%23d9a86c'/%3E%3Cellipse cx='11' cy='15' rx='4' ry='3.4' fill='%233a2219'/%3E%3Cellipse cx='21' cy='15' rx='4' ry='3.4' fill='%233a2219'/%3E%3Ccircle cx='12' cy='14' r='1' fill='%23fff'/%3E%3Ccircle cx='22' cy='14' r='1' fill='%23fff'/%3E%3Cellipse cx='16' cy='21' rx='2.4' ry='1.8' fill='%233a2219'/%3E%3C/svg%3E">
+<style>
+:root{--ink:#35180d;--cream:#fff3dc;--sand:#efb679}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{background:var(--sand) linear-gradient(#1d2350 50%,#efb679 50%);-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{margin:0;color:var(--ink);font:1.125rem/1.36 ui-serif,"New York","Iowan Old Style",Georgia,serif;touch-action:manipulation}
+main{position:relative;overflow:hidden;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;
+ padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+header{position:relative;z-index:2;pointer-events:none;text-align:center;color:var(--cream);padding:20px 24px 0;min-height:104px}
+h1{font-size:1.6rem;line-height:1.18;font-weight:600;margin:0;text-wrap:balance;letter-spacing:-.005em}
+header p{margin:6px 0 0;font-size:1.125rem;text-wrap:balance}
+#stage{position:relative;z-index:1;flex:1 1 0;min-height:310px;display:flex}
+#scene{display:block;width:100%;height:100%;overflow:visible;position:absolute;inset:0}
+#say{position:relative;z-index:2;text-align:center;padding:12px 26px 0;min-height:182px;max-width:33rem;width:100%;margin:0 auto}
+h2{font-size:1.34rem;line-height:1.2;margin:0 0 5px;font-weight:650;text-wrap:balance}
+#say p{margin:0;text-wrap:pretty}
+#say h2:focus{outline:none}
+#say.in>*{animation:in .5s ease both}
+@keyframes in{from{opacity:0}}
+button{font:inherit;font-weight:650;color:var(--cream);background:var(--ink);border:0;border-radius:99px;padding:.5rem 1.35rem;min-height:44px;margin-top:8px;cursor:pointer}
+button.quiet{background:none;color:var(--ink);text-decoration:underline;text-underline-offset:3px;padding:.5rem .8rem}
+button:focus-visible,a:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+a{color:inherit}
+#paws{position:relative;z-index:2;display:flex;justify-content:center;gap:9px;padding:0 0 12px}
+#paws svg{width:17px;height:17px;fill:var(--ink);opacity:.2;transition:opacity .8s}
+#paws svg.on{opacity:.85}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+/* the mob */
+.m{cursor:pointer}
+.ring{outline:none}
+.ring:focus-visible{outline:3px dashed #fff3dc;outline-offset:-2px;border-radius:18px}
+.rise{transition:transform 1.1s cubic-bezier(.3,.9,.35,1)}
+.f{transition:transform 1.5s cubic-bezier(.45,.05,.3,1);transform:translate(calc(var(--t)*var(--k)*1px),calc(var(--u)*var(--k)*-.42px))}
+.head{transition:transform 1.5s cubic-bezier(.45,.05,.3,1);transform:rotate(calc(var(--t)*var(--u)*-7deg));transform-origin:0 -108px}
+.arm{transition:transform 1.3s cubic-bezier(.4,.1,.3,1)}
+.lid{opacity:0}
+.blink .lid{opacity:1}
+.show{opacity:0;transition:opacity 1.6s ease}
+.on.show{opacity:1}
+.note{opacity:0;transform:translateY(12px);transition:opacity 1.4s ease,transform 2.6s ease}
+.on .note{opacity:1;transform:none}
+.on .n2{transition-delay:.5s}.on .n3{transition-delay:1s}
+.met{stroke-dasharray:130;stroke-dashoffset:130;opacity:0;transition:stroke-dashoffset 1.7s cubic-bezier(.2,.6,.3,1),opacity .4s}
+.on .met{stroke-dashoffset:0;opacity:1}
+.on .m2{transition-delay:.7s}.on .m3{transition-delay:1.4s}
+#whale{transform:translateY(46px);transition:transform 1.7s cubic-bezier(.25,.75,.3,1)}
+#whale.on{transform:none}
+#stars{transition:transform 7s cubic-bezier(.4,0,.3,1),opacity 1.8s}
+#stars.go{transform:translateX(-46px)}
+#sun{transform:translateY(105px);transition:transform 2.8s cubic-bezier(.2,.7,.3,1)}
+#warm,#day,#lit{opacity:0;transition:opacity 2.2s ease}
+#warm.on{opacity:1}
+.done #sun{transform:none}
+.done #day,.done #lit{opacity:1}
+.done #stars,.done #meteors,.done #notes{opacity:0}
+.done #meteors,.done #notes{transition:opacity 2s}
+#bum,#peek{transition:transform .9s cubic-bezier(.4,.1,.3,1)}
+#peek{transform:translateY(100px)}
+.up #bum{transform:translateY(74px)}
+.up #peek{transform:none;transition-delay:.75s}
+.up.m-dig .spray{opacity:0}
+.spray{transition:opacity .5s}
+@media (max-width:420px){#say{padding:12px 16px 0}button{margin-top:5px}}
+@media (min-width:700px) and (min-height:600px){h1{font-size:2rem}header{padding-top:30px}}
+@media (prefers-reduced-motion:reduce){*,*:before,*:after{transition-duration:.01s!important;transition-delay:0s!important;animation:none!important}}
+@media (forced-colors:active){button{border:1px solid}}
+</style>
+</head>
+<body>
+<main id="page">
+<header><h1 id="top">Your night is a meerkat’s morning.</h1><p id="sub">While you slept, this lot kept watch.</p></header>
+<div id="stage">
+<svg id="scene" viewBox="0 0 466 392" preserveAspectRatio="xMidYMax meet" role="group" aria-label="A family of meerkats on a red sand dune before sunrise">
+<defs>
+<linearGradient id="night" gradientUnits="userSpaceOnUse" x1="0" y1="-190" x2="0" y2="200"><stop offset="0" stop-color="#191f49"/><stop offset=".45" stop-color="#2f2f68"/><stop offset=".68" stop-color="#7a4a7c"/><stop offset=".84" stop-color="#d9786a"/><stop offset="1" stop-color="#ffc777"/></linearGradient>
+<linearGradient id="morning" gradientUnits="userSpaceOnUse" x1="0" y1="-190" x2="0" y2="200"><stop offset="0" stop-color="#275a87"/><stop offset=".42" stop-color="#3f7ba3"/><stop offset=".72" stop-color="#a9c3b8"/><stop offset=".88" stop-color="#ffdc97"/><stop offset="1" stop-color="#ffc55f"/></linearGradient>
+<radialGradient id="glow" gradientUnits="userSpaceOnUse" cx="233" cy="190" r="300"><stop offset="0" stop-color="#ffe3a0" stop-opacity=".85"/><stop offset=".5" stop-color="#ffb36b" stop-opacity=".3"/><stop offset="1" stop-color="#ffb36b" stop-opacity="0"/></radialGradient>
+<linearGradient id="far" gradientUnits="userSpaceOnUse" x1="0" y1="165" x2="0" y2="250"><stop offset="0" stop-color="#a94a3d"/><stop offset="1" stop-color="#bf5b3c"/></linearGradient>
+<linearGradient id="mid" gradientUnits="userSpaceOnUse" x1="0" y1="200" x2="0" y2="300"><stop offset="0" stop-color="#d06f3f"/><stop offset="1" stop-color="#dd8a4f"/></linearGradient>
+<linearGradient id="near" gradientUnits="userSpaceOnUse" x1="0" y1="265" x2="0" y2="400"><stop offset="0" stop-color="#e2935a"/><stop offset=".55" stop-color="#eaa869"/><stop offset="1" stop-color="#efb679"/></linearGradient>
+<linearGradient id="fur" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#a87849"/><stop offset=".3" stop-color="#cf9f68"/><stop offset=".7" stop-color="#d6a870"/><stop offset="1" stop-color="#a97a4c"/></linearGradient>
+<linearGradient id="belly" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f3dcb4"/><stop offset="1" stop-color="#dfb884"/></linearGradient>
+<radialGradient id="skull" cx=".5" cy=".42" r=".62"><stop offset="0" stop-color="#e6c493"/><stop offset=".65" stop-color="#d3a56d"/><stop offset="1" stop-color="#b08150"/></radialGradient>
+<linearGradient id="litg" gradientUnits="userSpaceOnUse" x1="0" y1="185" x2="0" y2="300"><stop offset="0" stop-color="#ffdf8f" stop-opacity="0"/><stop offset="1" stop-color="#ffdf8f" stop-opacity=".16"/></linearGradient>
+<radialGradient id="halo"><stop offset="0" stop-color="#fffbe6"/><stop offset=".18" stop-color="#fff3c4" stop-opacity=".85"/><stop offset="1" stop-color="#fff3c4" stop-opacity="0"/></radialGradient>
+</defs>
+
+<g id="sky">
+<rect x="-2400" y="-2600" width="5300" height="2900" fill="url(#night)"/>
+<rect id="day" x="-2400" y="-2600" width="5300" height="2900" fill="url(#morning)"/>
+<g id="stars" fill="#fff6df"></g>
+<rect id="warm" x="-300" y="-150" width="1066" height="420" fill="url(#glow)"/>
+<g id="meteors" fill="none" stroke="#fff6df" stroke-linecap="round"><path class="met" stroke-width="2.2" d="M262 34 L166 88"/><path class="met m2" stroke-width="1.6" d="M322 52 L244 98"/><path class="met m3" stroke-width="1.4" d="M158 24 L98 58"/></g>
+<g id="venus" class="show"><circle cx="38" cy="62" r="25" fill="url(#halo)"/><path fill="#fffdf0" d="M38 44Q39.300 60.700 56 62Q39.300 63.300 38 80Q36.700 63.300 20 62Q36.700 60.700 38 44Z"/><circle cx="38" cy="62" r="4.600" fill="#fff"/></g>
+<g id="notes" fill="#fff3dc" stroke="#fff3dc" stroke-linecap="round" stroke-width="2"><g class="note"><ellipse cx="399" cy="43" rx="4.400" ry="3.300" transform="rotate(-20 399 43)"/><path fill="none" d="M403 42V27Q405 32 410 33"/></g><g class="note n2"><ellipse cx="421" cy="20" rx="4" ry="3" transform="rotate(-20 421 20)"/><path fill="none" d="M424.600 19V5Q427 10 431 11"/></g><g transform="translate(46 34)"><g class="note n3"><ellipse cx="398" cy="1" rx="3.600" ry="2.700" transform="rotate(-20 398 1)"/><path fill="none" d="M401.300 0V-13Q403 -8 407 -7"/></g></g></g>
+<g id="sun"><circle cx="233" cy="183" r="92" fill="#ffe7a6" opacity=".35"/><circle cx="233" cy="183" r="64" fill="#fff0b8"/></g>
+</g>
+
+<g id="whale"><g transform="translate(240 197)"><path fill="#4b5470" d="M-7 8C-6-8-8-20-13-28C-24-29-37-35-42-46C-29-48-14-45-4-33C2-46 16-52 30-50C28-38 17-30 5-27C3-18 5-6 9 8Z"/><path fill="none" stroke="#6d7893" stroke-width="2" stroke-linecap="round" d="M-34-43C-24-41-14-37-8-30M23-46C15-43 7-37 3-30"/><g fill="#a9b0bd"><circle cx="-4" cy="-14" r="1.700"/><circle cx="1" cy="-7" r="1.300"/><circle cx="-2" cy="-21" r="1.100"/><circle cx="-24" cy="-38" r="1.200"/></g></g></g>
+
+<g id="land">
+<path fill="url(#far)" d="M-2400 230L-900 214Q-500 180-220 190Q-60 172 70 181Q180 190 262 176Q380 160 500 180Q700 200 1000 188L2900 230V420H-2400Z"/>
+<g id="acacia" fill="#6e2f33"><path d="M-3 188C-1 176-4 168-10 160L-7 159C-3 164 0 168 1 172C2 165 6 160 11 157L13 159C6 165 4 176 5 188Z" transform="translate(118 -4)"/><path d="M94 156Q98 146 112 147Q124 140 136 147Q148 148 149 156Q136 153 122 156Q108 153 94 156Z"/></g>
+<path fill="url(#mid)" d="M-2400 262L-600 250Q-250 214-60 222Q80 205 210 214Q330 226 470 210Q620 198 860 224L2900 262V460H-2400Z"/>
+<path fill="none" stroke="#b9572f" stroke-opacity=".35" stroke-width="2" d="M-60 240Q80 224 206 233T470 229M250 252Q360 244 520 249"/>
+</g>
+<g id="back"></g>
+<path id="nearDune" fill="url(#near)" d="M-2400 322L-700 306Q-260 262-20 282Q100 268 226 286Q360 300 480 280Q700 262 1000 296L2900 322V3000H-2400Z"/>
+<path fill="none" stroke="#c4713d" stroke-opacity=".3" stroke-width="2" stroke-linecap="round" d="M-30 300Q50 288 130 297M330 312Q410 306 500 309M190 384Q280 377 340 384M-20 372Q20 366 60 372"/>
+<g id="front"></g>
+<rect id="lit" x="-2400" y="150" width="5300" height="2900" fill="url(#litg)" pointer-events="none"/>
+</svg>
+</div>
+<section id="say" aria-live="polite"><h2 tabindex="-1">Tap a meerkat.</h2><p>They’ve each spotted something.</p></section>
+<div id="paws" aria-hidden="true"></div>
+</main>
+
+<script>
+(() => {
+const $ = s => document.querySelector(s), scene = $('#scene'), page = $('#page'), say = $('#say');
+const calm = matchMedia('(prefers-reduced-motion: reduce)');
+
+// the same scatter every time
+let seed = 11; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+$('#stars').innerHTML = Array.from({length: 190}, () => {
+  const x = rnd() * 1900 - 700, y = 112 - Math.pow(rnd(), .8) * 420, r = .5 + rnd() * rnd() * 1.6;
+  if (x > 70 && x < 445 && y < 12 && y > -104) return ''; // keep them off the words
+  return `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r.toFixed(2)}" opacity="${(.35 + rnd() * .6).toFixed(2)}"/>`;
+}).join('');
+
+const hairs = (n, x0, x1, y0, y1, c, o) => {
+  let d = ''; for (let i = 0; i < n; i++) { const x = x0 + rnd() * (x1 - x0), y = y0 + rnd() * (y1 - y0); d += `M${x.toFixed(1)} ${y.toFixed(1)}l${(x * .035).toFixed(1)} ${(3 + rnd() * 3).toFixed(1)}`; }
+  return `<path d="${d}" fill="none" stroke="${c}" stroke-opacity="${o}" stroke-width=".9" stroke-linecap="round"/>`;
+};
+
+const head = (o = {}) => { const w = o.wide || 1; return `
+<g class="head">
+ <g class="f" style="--k:-4"><g fill="#4a2c20"><path d="M-17-136C-25-137-27-126-22-119C-19-117-16-119-15-122Z"/><path d="M17-136C25-137 27-126 22-119C19-117 16-119 15-122Z"/></g><path d="M-18.500-132C-22-131-22.500-126-20-122M18.500-132C22-131 22.500-126 20-122" fill="none" stroke="#9b6b4b" stroke-width="1.600"/></g>
+ <path fill="url(#skull)" d="M${-19 * w}-127C${-20 * w}-142-11-150 0-150C11-150 ${20 * w}-142 ${19 * w}-127C${18.5 * w}-116 11-105 0-105C-11-105 ${-18.5 * w}-116 ${-19 * w}-127Z"/>
+ <path d="M-7-147l1 5M-2-148.500l.4 5M3-148.500l-.3 5M8-146.500l-1 5M-11-144l1.500 4M12-143.500l-1.500 4" stroke="#a87849" stroke-opacity=".7" stroke-width="1" stroke-linecap="round"/>${o.mop ? '<path d="M-5-147Q-6-153-10-155M-2-148Q-2-156-5-160M1-149Q2-157 1-162M4-148Q6-154 9-157" fill="none" stroke="#b98a57" stroke-width="2" stroke-linecap="round"/>' : ''}
+ <g class="f" style="--k:7"><path fill="#efd9b2" d="M-6-140C-3-143 3-143 6-140C4-134 4-128 0-124C-4-128-4-134-6-140Z" opacity=".55"/>
+  <g fill="#43261b"><path d="M-3.600-130C-4-136-10-137.500-13.500-133C-16.500-129-16-123-12.500-121.500C-8-121-4-125-3.600-130Z"/><path d="M3.600-130C4-136 10-137.500 13.500-133C16.500-129 16-123 12.500-121.500C8-121 4-125 3.600-130Z"/></g>
+  <g fill="#a8672c"><circle cx="-9" cy="-129.500" r="3.700"/><circle cx="9" cy="-129.500" r="3.700"/></g></g>
+ <g class="f" style="--k:8.200"><g fill="#170c09"><circle cx="-9" cy="-129.500" r="2.500"/><circle cx="9" cy="-129.500" r="2.500"/></g><g fill="#fffaf0"><circle cx="-7.900" cy="-130.900" r="1.150"/><circle cx="10.100" cy="-130.900" r="1.150"/></g></g>
+ <g class="f lid" style="--k:7" fill="#c0905c"><circle cx="-9" cy="-129.500" r="4.200"/><circle cx="9" cy="-129.500" r="4.200"/><path d="M-13-128.500Q-9-125.500-5-128.500M5-128.500Q9-125.500 13-128.500" fill="none" stroke="#2b1713" stroke-width="1.300" stroke-linecap="round"/></g>
+ <g class="f" style="--k:13"><path fill="#f3e0bd" d="M-8.500-116C-8.500-122-4-126 0-126C4-126 8.500-122 8.500-116C8.500-110 4-107.500 0-107.500C-4-107.500-8.500-110-8.500-116Z"/></g>
+ <g class="f" style="--k:17"><path fill="#f8ead0" d="M-6.200-115C-6.200-119.500-3-122 0-122C3-122 6.200-119.500 6.200-115C6.200-111-2.500-109.500 0-109.500C2.500-109.500 6.200-111 6.200-115Z"/><path fill="none" stroke="#6a4030" stroke-width="1.100" stroke-linecap="round" d="M0-116V-113.200M-3.600-112.400Q-1.600-110.900 0-113Q1.600-110.900 3.600-112.400"/></g>
+ <g class="f" style="--k:19.500"><path fill="#2b1713" d="M-3.500-119C-3.500-121.300-1.800-122 0-122C1.800-122 3.500-121.300 3.500-119C3.500-117 1.200-115.600 0-115.600C-1.200-115.600-3.500-117-3.500-119Z"/><ellipse cx="-.9" cy="-120.300" rx="1.100" ry=".6" fill="#a88"/></g>
+</g>`; };
+
+const claws = (x, y) => `<path d="M${x - 3} ${y}l-.8 5M${x} ${y + .6}v5.200M${x + 3} ${y}l.8 5" stroke="#3b2118" stroke-width="1.300" stroke-linecap="round"/>`;
+const arm = (side, x, y, id = '') => { const sx = 16.5 * side; return `<g class="arm" ${id} style="transform-origin:${sx}px -93px"><path d="M${sx}-93C${21 * side}-80 ${17 * side}-68 ${x} ${y}" fill="none" stroke="#8d6039" stroke-width="10.400" stroke-linecap="round"/><path d="M${sx}-93C${21 * side}-80 ${17 * side}-68 ${x} ${y}" fill="none" stroke="#c99a63" stroke-width="8.400" stroke-linecap="round"/><g>${claws(x, y + 2)}</g></g>`; };
+
+const stand = (o = {}) => { const a = o.arms || [[-8, -54], [8, -54]], s = o.fat || 1, tail = o.tail || 1;
+return `
+ <path d="M${10 * tail}-10C${34 * tail}-6 ${46 * tail}-10 ${52 * tail}-26" fill="none" stroke="#a3723f" stroke-width="7" stroke-linecap="round"/><path d="M${49.500 * tail}-19Q${51.500 * tail}-23 ${52.500 * tail}-28" fill="none" stroke="#3b2118" stroke-width="6.600" stroke-linecap="round"/>
+ <g transform="scale(${s} 1)"><path fill="url(#fur)" d="M-12-112C-19-100-21-84-23-64C-28-46-30-24-25-8C-22-1-10 0 0 0C10 0 22-1 25-8C30-24 28-46 23-64C21-84 19-100 12-112Z"/>
+ <path fill="url(#belly)" d="M-7-108C-11-96-12-82-14-64C-17-46-17-26-12-12C-8-7 8-7 12-12C17-26 17-46 14-64C12-82 11-96 7-108Z"/>
+ <path d="M-22-60q4 2 6 1M-24.500-50q5 2.500 7 1.500M-26-40q5 2.500 7.500 1.500M22-60q-4 2-6 1M24.500-50q-5 2.500-7 1.500M26-40q-5 2.500-7.500 1.500" fill="none" stroke="#7d5232" stroke-opacity=".55" stroke-width="2.600" stroke-linecap="round"/>
+ ${hairs(26, -12, 12, -98, -22, '#c08f58', .55)}${hairs(9, -22, -15, -80, -20, '#7d5232', .5)}${hairs(9, 15, 22, -80, -20, '#7d5232', .5)}
+ <path d="M-24-26C-20-34-9-30-8-14M24-26C20-34 9-30 8-14" fill="none" stroke="#8d6039" stroke-opacity=".55" stroke-width="1.600" stroke-linecap="round"/></g>
+ <g fill="#c4935c"><path d="M-23-3C-23-9-9-10-6-4C-5 1-9 3-14 3C-19 3-23 2-23-3Z"/><path d="M23-3C23-9 9-10 6-4C5 1 9 3 14 3C19 3 23 2 23-3Z"/></g>
+ <path d="M-19 0v3.600M-15 .8v3.600M-11 .4v3.600M19 0v3.600M15 .8v3.600M11 .4v3.600" stroke="#3b2118" stroke-width="1.300" stroke-linecap="round"/>
+ ${arm(-1, ...a[0])}${arm(1, ...a[1], o.wave ? 'data-wave' : '')}
+ ${o.pre || ''}${head(o)}`; };
+
+const sit = () => `
+ <path d="M-22-6C-44 2-56-2-64-12" fill="none" stroke="#b98a57" stroke-width="7.500" stroke-linecap="round"/><path d="M-60-7Q-63-10-66-14" fill="none" stroke="#3b2118" stroke-width="7" stroke-linecap="round"/>
+ <g transform="translate(0 26)"><path fill="url(#fur)" d="M-12-112C-20-100-23-88-27-72C-37-54-38-36-28-26C-14-20 14-20 28-26C38-36 37-54 27-72C23-88 20-100 12-112Z"/>
+ <path fill="url(#belly)" d="M-8-108C-13-96-15-86-18-70C-25-54-24-38-16-30C-8-26 8-26 16-30C24-38 25-54 18-70C15-86 13-96 8-108Z"/>
+ ${hairs(34, -15, 15, -96, -36, '#c08f58', .55)}
+ <path d="M-2-43q2 2 4 0" fill="none" stroke="#a87849" stroke-width="1.600" stroke-linecap="round"/></g>
+ <g fill="url(#fur)"><path d="M-28-16C-40-14-46-4-42 2C-34 6-18 4-14-4C-14-12-20-17-28-16Z"/><path d="M28-16C40-14 46-4 42 2C34 6 18 4 14-4C14-12 20-17 28-16Z"/></g>
+ <g fill="#dfb27a"><ellipse cx="-40" cy="-5" rx="7" ry="9.500" transform="rotate(-14 -40 -5)"/><ellipse cx="40" cy="-5" rx="7" ry="9.500" transform="rotate(14 40 -5)"/></g>
+ <path d="M-45-13l-1.600-4M-41-14.500l-.8-4.200M-37-14l0-4M45-13l1.600-4M41-14.500l.8-4.200M37-14l0-4" stroke="#3b2118" stroke-width="1.400" stroke-linecap="round"/>
+ <g transform="translate(0 26)">${arm(-1, -31, -62)}${arm(1, 31, -62)}${head({wide: 1.06})}</g>`;
+
+const hole = (w = 44) => `<ellipse cx="0" cy="1" rx="${w}" ry="10" fill="#7a3421"/><ellipse cx="0" cy="3.500" rx="${w - 5}" ry="7" fill="#4b1d17"/>`;
+const lip = (w = 44, c = '#dd8a4f') => `<path fill="${c}" d="M${-w - 12} 6Q${-w} 1 ${-w + 6} 5Q0 17 ${w - 6} 5Q${w} 1 ${w + 12} 6Q${w} 21 0 21Q${-w} 21 ${-w - 12} 6Z"/>`;
+let n = 0;
+const burrow = (inner, down, c) => { const id = 'c' + n++; return `<clipPath id="${id}"><path d="M-90-190H90V2H38Q0 17-38 2H-90Z"/></clipPath>${hole()}<g clip-path="url(#${id})"><g class="rise" data-down="${down}">${inner}</g></g>`; };
+const shade = (w, x = 0) => `<ellipse cx="${x}" cy="1" rx="${w}" ry="5" fill="#8a3d22" opacity=".3"/>`;
+const tuft = (x, y, s) => `<g transform="translate(${x} ${y}) scale(${s})" fill="none" stroke-linecap="round" stroke-width="2.200"><path stroke="#a8743a" d="M0 0Q-4-14-14-22M2 0Q0-18-3-30M4 0Q7-16 14-27M6 0Q12-10 22-15"/><path stroke="#e0b560" d="M1 0Q-7-10-20-13M3 0Q4-14 5-24M5 0Q11-14 19-22"/></g>`;
+
+// where each one stands, where it looks before you tap, and what it has to say
+const mob = [
+ {id: 'song', layer: 'back', x: 366, y: 158, s: .74, t: -.9, u: .1, after: [0, .1], box: [-46, -160, 92, 172], name: 'The one up in the tree',
+  art: () => `<g transform="scale(1.350)"><path fill="#5f2e2a" d="M-21 84C-8 76-7 34-20 10C-28 2-42 0-52-10L-49-13C-38-6-28-5-19-1C-6 1 8 1 20-2C30-8 34-20 44-28L47-25C41-16 36-4 26 4C14 14 9 72 24 84Q0 89-21 84Z"/><path d="M-3 70C0 50-2 28-10 12M6 70C6 46 8 26 14 10" fill="none" stroke="#8a4a3a" stroke-width="2" stroke-linecap="round"/></g><g class="rise" data-down="7">${stand({wave: 1, tail: -1})}</g>`,
+  h: 'All quiet, so I’m singing.', p: 'Short, soft notes mean it’s safe, and the others can keep eating. It’s called the watchman’s song. I ate first. I don’t do this hungry.', hit: () => $('#notes').classList.add('on')},
+ {id: 'stars', layer: 'back', x: 184, y: 256, s: .7, t: .7, u: 1, after: [.15, .7], box: [-46, -160, 92, 180], name: 'The one looking straight up',
+  art: () => burrow(stand({arms: [[-5, -58], [6, -56]]}), 46), h: 'Shooting stars on the way.', p: 'The Quadrantids. Look up before dawn on Monday, January 4. There’ll be hardly any Moon. The best may be over by then, but I’m looking anyway.', hit: () => $('#meteors').classList.add('on')},
+ {id: 'whale', layer: 'back', x: 306, y: 258, s: .72, t: .95, u: 0, after: [-.35, .1], box: [-46, -160, 92, 180], name: 'The one staring at the horizon',
+  art: () => burrow(stand({arms: [[-13, -60], [12, -60]], fat: 1.12, wide: 1.07, tail: -1}), 52), h: 'Whales. Gray ones.', p: 'They’re swimming south down the Pacific coast right now, to the warm water where their babies are born. I can’t actually see the sea from here.', hit: () => $('#whale').classList.add('on')},
+ {id: 'venus', layer: 'front', x: 50, y: 292, s: .84, t: -.55, u: .9, after: [-.1, .4], box: [-46, -160, 92, 182], name: 'The one watching the sky on the left',
+  art: () => burrow(stand({fat: .93, wide: .94}), 50), h: 'That bright one’s Venus.', p: 'Look southeast before the Sun’s up. It outshines every star in the night, and it’s mine. I saw it first.', hit: () => $('#venus').classList.add('on')},
+ {id: 'dig', layer: 'front', x: 400, y: 330, s: .92, t: 0, u: 0, after: [0, .1], box: [-50, -96, 100, 122], name: 'The one with its head down a hole',
+  art: () => `<clipPath id="cd"><path d="M-90-190H90V2H38Q0 17-38 2H-90Z"/></clipPath>${hole(48)}<g clip-path="url(#cd)"><g id="bum">
+   <path d="M4-66C6-84 0-98 10-112" fill="none" stroke="#b98a57" stroke-width="7.500" stroke-linecap="round"/><path d="M6.500-104Q7-108 10.500-113" fill="none" stroke="#3b2118" stroke-width="7" stroke-linecap="round"/>
+   <path fill="url(#fur)" d="M-27 14C-36-10-34-44-20-60C-10-72 10-72 20-60C34-44 36-10 27 14Z"/>
+   <path d="M-19-50Q0-42 19-50M-23-38Q0-29 23-38M-25-26Q0-16 25-26" fill="none" stroke="#7d5232" stroke-opacity=".5" stroke-width="3.400" stroke-linecap="round"/>
+   <path fill="#ecd0a2" d="M-9-60C-6-52 6-52 9-60C6-66-6-66-9-60Z"/>
+   ${hairs(26, -24, 24, -56, -6, '#8d6039', .5)}</g>
+   <g id="peek" ><g transform="translate(0 62)">${stand({arms: [[-20, -68], [20, -68]], wide: 1.03})}</g></g></g>
+   <path fill="#e2935a" d="M-62 8Q-48-3-40 5Q0 18 40 5Q48-3 62 8Q48 24 0 24Q-48 24-62 8Z"/>
+   <g class="spray" fill="#c4713d"><circle cx="-46" cy="-14" r="2.400"/><circle cx="-54" cy="-3" r="3"/><circle cx="-38" cy="-26" r="1.700"/><circle cx="47" cy="-12" r="2.200"/><circle cx="55" cy="-2" r="2.700"/></g>`,
+  h: 'Don’t panic. The ground’s moving.', p: 'In one eight-hour night, the Earth carries you more than half a million miles round the Sun. Nobody feels a thing.', hit: () => $('#stars').classList.add('go')},
+ {id: 'pup', layer: 'front', x: 122, y: 366, s: .84, t: .8, u: -.35, after: [.45, -.2], box: [-42, -156, 122, 172], name: 'The grown-up with the little one',
+  art: () => `${shade(40, 6)}<g class="rise" data-down="0">${stand({arms: [[-9, -56], [15, -58]], tail: -1})}</g>
+   <g transform="translate(56 6) scale(.52)" id="pupg" style="--t:-.7;--u:.7">${shade(34)}${stand({arms: [[-8, -56], [7, -66]], wide: 1.22, fat: 1.12, mop: 1})}<g id="stick" class="arm" style="transform-origin:16px -88px;transform:translate(0px,34px)"><path d="M-22-60L40-78M18-72l10 9M30-75l8-10" fill="none" stroke="#5b2f22" stroke-width="5" stroke-linecap="round"/><path d="M4-70l8 9M9-72l8 9" stroke="#c99a63" stroke-width="5" stroke-linecap="round"/></g></g>`,
+  h: 'The little one caught a scorpion!', p: 'It’s a stick. We’re all very proud. Next come real ones, with the stings taken off first. That’s how we teach.', hit: () => { $('#pupg').style.setProperty('--t', 0); $('#stick').style.transform = 'translate(0px,-14px) rotate(-8deg)'; }},
+ {id: 'sun', layer: 'front', x: 268, y: 374, s: .92, t: .35, u: .55, after: [0, .1], box: [-52, -130, 104, 140], name: 'The one sitting down, tummy out',
+  art: () => `${shade(52)}<g class="rise" data-down="0">${sit()}</g>`, h: 'The light’s coming back.', p: 'Your sunsets have been getting later since mid‑December. Only by a minute or so a day, but I’ve got the tummy out already.', hit: () => $('#warm').classList.add('on')},
+];
+
+const NS = 'http://www.w3.org/2000/svg', seen = new Set();
+for (const m of mob) {
+  const g = m.el = document.createElementNS(NS, 'g');
+  g.setAttribute('class', 'm m-' + m.id);
+  g.setAttribute('transform', `translate(${m.x} ${m.y}) scale(${m.s})`);
+  const [x, y, w, h] = m.box;
+  g.innerHTML = `${m.art()}<rect class="ring" role="button" tabindex="0" aria-label="${m.name}" x="${x}" y="${y}" width="${w}" height="${h}" rx="22" fill="transparent"/>`;
+  m.btn = g.querySelector('.ring');
+  g.querySelectorAll('[data-down]').forEach(r => r.style.transform = `translateY(${r.dataset.down}px)`);
+  look(m, m.t, m.u);
+  g.addEventListener('click', () => tap(m));
+  g.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); tap(m); } });
+}
+// tab order goes left to right through the family; the paint order is far to near
+$('#back').append(...mob.filter(m => m.layer === 'back').map(m => m.el));
+$('#front').append(...mob.filter(m => m.layer === 'front').map(m => m.el));
+$('#back').insertAdjacentHTML('beforeend', tuft(236, 262, .7) + tuft(352, 262, .6));
+$('#front').insertAdjacentHTML('beforeend', tuft(14, 340, .9) + tuft(206, 322, .75) + tuft(448, 372, .9) + tuft(340, 304, .6));
+$('#paws').innerHTML = mob.map(() => '<svg viewBox="0 0 20 20"><ellipse cx="10" cy="13.500" rx="5" ry="4.300"/><ellipse cx="4" cy="8.500" rx="1.900" ry="2.600" transform="rotate(-20 4 8.500)"/><ellipse cx="8" cy="5" rx="1.900" ry="2.700"/><ellipse cx="12.300" cy="5" rx="1.900" ry="2.700"/><ellipse cx="16.200" cy="8.500" rx="1.900" ry="2.600" transform="rotate(20 16.200 8.500)"/></svg>').join('');
+
+function look(m, t, u) { m.el.style.setProperty('--t', t); m.el.style.setProperty('--u', u); }
+function tell(html) { say.classList.remove('in'); say.innerHTML = html; void say.offsetWidth; say.classList.add('in');
+  // with large text the words can start below the fold
+  if (document.documentElement.scrollHeight > innerHeight + 2) say.scrollIntoView({block: 'nearest', behavior: calm.matches ? 'auto' : 'smooth'}); }
+
+function tap(m) {
+  if (page.classList.contains('done')) return;
+  const fresh = !seen.has(m.id); seen.add(m.id);
+  m.el.classList.add('up');
+  m.el.querySelectorAll('[data-down]').forEach(r => r.style.transform = 'none');
+  look(m, 0, 0); clearTimeout(m.wait);
+  m.wait = setTimeout(() => { if (!page.classList.contains('done')) look(m, ...m.after); }, 5200);
+  if (fresh) { m.hit(); $('#paws').children[seen.size - 1].classList.add('on'); m.btn.setAttribute('aria-label', m.name + ', heard'); }
+  const all = seen.size === mob.length;
+  tell(`<h2 tabindex="-1">${m.h}</h2><p>${m.p}<span class="vh"> ${seen.size} of ${mob.length}.</span></p>${all ? '<button id="end">That’s everyone</button>' : ''}`);
+  if (all) $('#end').onclick = finish;
+}
+
+function finish() {
+  page.classList.add('done');
+  $('#top').textContent = 'All clear.'; $('#sub').textContent = '';
+  mob.forEach((m, i) => { clearTimeout(m.wait); setTimeout(() => look(m, 0, .05), calm.matches ? 0 : 150 + i * 130); });
+  $('#pupg').style.setProperty('--u', 0);
+  setTimeout(() => { $('[data-wave]').style.transform = 'rotate(-150deg)'; }, calm.matches ? 0 : 1300);
+  $('#paws').style.visibility = 'hidden';
+  scene.setAttribute('aria-label', 'The Sun is up. The whole family is standing and looking at you, and the one in the tree is waving');
+  tell('<h2 tabindex="-1">Same Sun.</h2><p>On its way down in the Kalahari, up for you.<br>We’re off to bed. Your watch now.</p><button class="quiet" id="true">Is any of this true?</button>');
+  say.querySelector('h2').focus({preventScroll: true});
+  $('#true').onclick = truth;
+}
+
+function truth() {
+  const a = (u, t) => `<a href="${u}" target="_blank" rel="noopener">${t}</a>`;
+  tell(`<h2 tabindex="-1">Nearly all of it.</h2><p>${a('https://www.nature.com/articles/srep44436', 'The song')}, ${a('https://scienceinschool.org/article/2008/meerkats/', 'eating first')}, ${a('https://pmc.ncbi.nlm.nih.gov/articles/PMC2587792/', 'the lessons')}, ${a('https://earthsky.org/astronomy-essentials/venus-before-sunrise-greatest-elongation/', 'Venus')}, ${a('https://www.timeanddate.com/news/astronomy/quadrantid-meteor-shower-2027', 'the shooting stars')}, ${a('https://www.fisheries.noaa.gov/west-coast/science-data/gray-whales-eastern-north-pacific', 'the whales')}, the half a million miles and the later sunsets are real.</p><p>The stick, we made up. Also the talking.</p>`);
+  say.querySelector('h2').focus({preventScroll: true});
+}
+
+// a slow scan now and then, one lookout at a time
+setInterval(() => {
+  if (calm.matches || document.hidden || page.classList.contains('done')) return;
+  const rest = mob.filter(m => !seen.has(m.id) && m.id !== 'dig'); if (!rest.length) return;
+  const m = rest[Math.floor(Math.random() * rest.length)], away = m.moved = !m.moved;
+  look(m, away ? -m.t * .8 : m.t, away ? m.u * .5 : m.u);
+}, 3800);
+setInterval(() => {
+  if (calm.matches || document.hidden) return;
+  const e = mob[Math.floor(Math.random() * mob.length)].el; e.classList.add('blink'); setTimeout(() => e.classList.remove('blink'), 150);
+}, 1700);
+})();
+</script>
+</body>
+</html>

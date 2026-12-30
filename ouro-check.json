@@ -45,6 +45,29 @@
       "walked": [
         "walks/mehen-first-move.png"
       ]
+    },
+    {
+      "surface": "meerkats",
+      "flow": "open the link with no explanation, tap all seven meerkats and reach the sunrise at the end",
+      "seats": {
+        "a new person": "Someone shown it with no explanation knew what to tap and when it was over, but found a night sky under words about daytime muddling and missed a slow sunrise. The first line now explains the sky, and the sunrise starts at once.",
+        "someone on a screen reader or a keyboard": "Every meerkat is a named button, what it says is announced with how many are found, and the ending takes the focus.",
+        "someone with text at 200%": "The page grows and scrolls, and each tap brings the words into view."
+      },
+      "copy": [
+        {
+          "where": "the first line",
+          "candidates": [
+            "While you slept, it was daytime in the Kalahari.",
+            "The lookouts",
+            "Your night is a meerkat’s morning."
+          ],
+          "chosen": "Your night is a meerkat’s morning."
+        }
+      ],
+      "walked": [
+        "walks/meerkats-all-found.png"
+      ]
     }
   ]
 }
