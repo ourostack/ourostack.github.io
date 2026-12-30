@@ -48,9 +48,9 @@
     },
     {
       "surface": "meerkats",
-      "flow": "open the link with no explanation, tap all seven meerkats and reach the sunrise at the end",
+      "flow": "open the link with no explanation, tap all seven meerkats and reach the sunset at the end",
       "seats": {
-        "a new person": "Someone shown it with no explanation knew what to tap and when it was over, but found a night sky under words about daytime muddling and missed a slow sunrise. The first line now explains the sky, and the sunrise starts at once.",
+        "a new person": "Readers shown it with no explanation knew what to tap, but a rising sun over words about it going down tripped them. The light now follows the meerkats' day: dawn, brighter with each tap, then a sunset that arrives before its words. The next reader said the finished ending was clearly sunset.",
         "someone on a screen reader or a keyboard": "Every meerkat is a named button, what it says is announced with how many are found, and the ending takes the focus.",
         "someone with text at 200%": "The page grows and scrolls, and each tap brings the words into view."
       },
@@ -66,7 +66,8 @@
         }
       ],
       "walked": [
-        "walks/meerkats-all-found.png"
+        "walks/meerkats-all-found.png",
+        "walks/meerkats-sunset.png"
       ]
     }
   ]
