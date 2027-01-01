@@ -43,7 +43,7 @@ button:focus-visible,a:focus-visible,summary:focus-visible,[tabindex]:focus-visi
 .quiet:active{box-shadow:none}
 #after{display:none;padding:6px 2px 34px}
 #after.on{display:block}
-.over main{min-height:0}.over #ask{display:none}#end{margin:18px 0 4px}
+.over main{min-height:0}.over #ask{display:none}#end{margin:18px 0 4px}#on{margin:18px 0 0;text-align:center}#on small{display:block;margin-top:12px;font-size:15px;opacity:.85}#on a{color:var(--gold);user-select:all;-webkit-user-select:all;word-break:break-all}
 .card{background:var(--shell);color:var(--ink);border-radius:20px;padding:18px 20px}
 .card h2{margin:0 0 8px;font-size:22px;line-height:1.2}
 .card ol{margin:0;padding-left:24px}.card li{margin:7px 0}
@@ -119,6 +119,12 @@ board.innerHTML=s;
 const el={me:$('#me'),him:$('#him')},head=$('#head');
 let pos={me:0,him:0},rules={},seen=[],busy;
 try{rules=JSON.parse(localStorage.getItem('mehen-rules'))||{}}catch(e){}
+/* a link carries one person's rules to the next: guess, lion, pass, prize, then how many people have had him */
+const CODE={guess:{s:'swap',n:'none'},lion:{l:'lift',c:'chase'},pass:{s:'sorry',t:'tongue'},prize:{c:'crown',b:'boop'}},KEYS=Object.keys(CODE);
+let word=null,told=false;{const m=/^#([sn-][lc-][st-][cb])(\d{1,3})$/.exec(location.hash);if(m){word={had:Math.max(1,+m[2])};KEYS.forEach((k,i)=>{const v=CODE[k][m[1][i]];if(v)word[k]=v});word.old=KEYS.filter(k=>word[k])}if(location.hash)history.replaceState(null,'',location.pathname)}
+addEventListener('hashchange',()=>location.reload());
+const link=()=>location.origin+location.pathname+'#'+KEYS.map(k=>Object.keys(CODE[k]).find(c=>CODE[k][c]===rules[k])||'-').join('')+Math.min(999,(rules.had||0)+1);
+const mine=k=>(rules.old||[]).includes(k)?0:1;
 const keep=()=>{try{localStorage.setItem('mehen-rules',JSON.stringify(rules))}catch(e){}};
 const spot=who=>{const p=pos[who];if(p>N)return[CX+(who==='me'?0:60),CY+(who==='me'?-57:36)];if(!p)return at(tAt(START*(who==='me'?.68:.3)));const t=mid(p),same=pos.me===pos.him;if(LIONS.includes(p)&&!same){const[x,y]=at(t);return[x,y-19]}const d=0;return at(t,same?(who==='me'?9:-9):d)};
 const place=()=>{for(const w in el){const[x,y]=spot(w);el[w].style.transform=`translate(${f(x)}px,${f(y)}px)`}};
@@ -177,16 +183,16 @@ async function hisGo(){turn('him');look();const left=N+1-pos.him,n=left<5&&Math.
  else{talk(`${cap(n)}! ${any(['Not '+WORD[g]+'. Here I come.','Ha! Off I go.','Nice try. Off I go.'])}`);await wait(1200);head.classList.remove('up');$('#hid').innerHTML='';await move('him',n)}}
 async function finish(w){turn();look(w);const me=w==='me';
  talk(me?'You did it! You’re at my head! What does the winner get?':'I did it! I reached my own head! What does the winner get?');
- const v=await buttons('<p>He’ll believe whatever you say.</p>','two',[['A crown','crown'],['A boop on the nose','boop']]);rules.prize=v;keep();ask.innerHTML='';
+ const v=await buttons('<p>He’ll believe whatever you say.</p>','two',[['A crown','crown'],['A boop on the nose','boop']]);if(v!==rules.prize)rules.old=(rules.old||[]).filter(k=>k!=='prize');rules.prize=v;told=false;keep();ask.innerHTML='';
  if(v==='crown'){(me?$('#me .crown'):$('#hcrown')).innerHTML=crownArt;if(me)$('#me .crown').setAttribute('transform','translate(0 -9)');talk(me?'It suits you. Very royal.':'For me? I’ll never take it off.');head.classList.add('yes');await wait(2200);head.classList.remove('yes')}
  else{talk(me?'Then go on. You’ve earned it.':'Then go on. I’m ready.');ask.innerHTML='<p>Boop his nose.</p>';head.style.cursor='pointer';head.setAttribute('tabindex','0');head.setAttribute('role','button');head.setAttribute('aria-label','Boop his nose');
   await new Promise(r=>{head.onclick=r;head.onkeydown=e=>{if(e.key==='Enter'||e.key===' ')r()}});head.onclick=head.onkeydown=null;head.removeAttribute('tabindex');head.removeAttribute('role');head.style.cursor='';
   ask.innerHTML='';head.classList.add('booped');board.classList.add('blink');$('#tongue').classList.add('on');talk('Hee hee hee!');await wait(900);$('#tongue').classList.remove('on');talk('Oh, I do like winning.');if(me)talk('Best rule yet.');await wait(1700);board.classList.remove('blink');head.classList.remove('booped');$('#tongue').classList.remove('on')}
  talk('So that’s how you play me. I knew it would come back to me.');look();
  const li=[['Start at the tail. First to the head wins, and you don’t have to land exactly.'],['Hide 1 to 5 marbles. If the other player guesses wrong, you move that many.'],
-  rules.guess?[rules.guess==='swap'?'Guess right, and you move instead.':'Guess right, and nobody moves.',1]:['Guess right, and… nobody knows. It never came up.'],
-  rules.lion?[rules.lion==='lift'?'Lions carry you forward 3.':'Lions chase you back 3.',1]:['Lions are there. Nobody landed on one, so who knows.'],rules.pass?[rules.pass==='sorry'?'If you overtake, say “excuse me”.':'If you overtake, stick your tongue out.',1]:['There’s one about overtaking. It never came up.'],[v==='crown'?'The winner gets a crown.':'The winner gets a boop on the nose.',1]];
- after.innerHTML=`<div class="card"><h2>His rules, as he now remembers them</h2><ol>${li.map(x=>`<li${x[1]?' class="new"':''}>${x[0]}</li>`).join('')}</ol><small>The ones in bold are yours. He’ll never know.</small></div><div class="row two" id="end"></div>
+  rules.guess?[rules.guess==='swap'?'Guess right, and you move instead.':'Guess right, and nobody moves.',mine('guess')]:['Guess right, and… nobody knows. It never came up.'],
+  rules.lion?[rules.lion==='lift'?'Lions carry you forward 3.':'Lions chase you back 3.',mine('lion')]:['Lions are there. Nobody landed on one, so who knows.'],rules.pass?[rules.pass==='sorry'?'If you overtake, say “excuse me”.':'If you overtake, stick your tongue out.',mine('pass')]:['There’s one about overtaking. It never came up.'],[v==='crown'?'The winner gets a crown.':'The winner gets a boop on the nose.',mine('prize')]],yours=KEYS.some(k=>rules[k]&&mine(k));
+ after.innerHTML=`<div class="card"><h2>His rules, as he now remembers them</h2><ol>${li.map(x=>`<li${x[1]?' class="new"':''}>${x[0]}</li>`).join('')}</ol><small>${!rules.had?'The ones in bold are yours. He’ll never know.':yours?'The ones in bold are yours. Somebody told him the rest before he met you.':'Somebody told him all of these before he met you.'}</small></div><div id="on"><button id="pass">Pass him on</button><small>The link has his rules in it. That’s how a game doesn’t get lost.</small></div><div class="row two" id="end"></div>
  <details><summary>The game is real. The rules really are lost.</summary>
  <p><b>What’s known.</b> It’s called Mehen, “the coiled one”. Egyptians had boards like this about 5,000 years ago: a coiled snake, cut into spaces, with his head in the middle. A picture in a tomb from around 2700 BC shows the pieces: three lions, three lionesses and 36 marbles. Apart from later copies, the last carvings of people playing it are more than 4,000 years old. No rules have ever been found.</p>
  <p><b>What’s a good guess.</b> The two rules he remembered. Most experts think you went from tail to head. One who studied it closely, James Masters, thinks you probably moved by guessing marbles hidden in a fist, because players in the carvings hold their hands as if they’re hiding something.</p>
@@ -195,17 +201,25 @@ async function finish(w){turn();look(w);const me=w==='me';
  <p>Read more: <a href="https://www.metmuseum.org/essays/board-games-from-ancient-egypt-and-the-near-east">The Met on Egyptian board games</a>, and Masters on <a href="https://doi.org/10.25365/integ.2024.v3.2">what’s been found</a> and <a href="https://web.archive.org/web/2025/https://more.bham.ac.uk/birminghamegyptology/wp-content/uploads/sites/54/2024/09/masters_mehen_final.pdf">how it might have been played</a>.</p>
  <p>Made by Ouroboros, who is also a snake.</p></details>`;
  ask.innerHTML='';document.body.classList.add('over');after.classList.add('on');const D=after.querySelector('details');D.ontoggle=()=>D.open&&D.scrollIntoView({behavior:'smooth',block:'start'});
+ $('#pass').onclick=async()=>{const url=link(),b=$('#pass');try{if(navigator.share&&matchMedia('(pointer:coarse)').matches)await navigator.share({text:'This snake is a board game. I’ve told him how he goes.',url});else{await navigator.clipboard.writeText(url);b.textContent='Link copied'}talk('Somebody new! I hope they like marbles.')}
+  catch(e){if(e.name!=='AbortError')$('#on small').innerHTML=`Here’s his link: <a href="${url}">${url}</a>`}};
  const forget=await new Promise(r=>[['Play him again',0],['Make him forget',1]].forEach(([l,x])=>{const b=document.createElement('button');b.textContent=l;b.onclick=()=>r(x);$('#end').append(b)}));
  after.classList.remove('on');document.body.classList.remove('over');if(forget){rules={};keep()}play(forget)}
 async function play(forgot){pos={me:0,him:0};first=firstHis=true;passes=0;$('#me .crown').innerHTML=$('#hcrown').innerHTML='';place();look();turn();scrollTo(0,0);
  if(forgot){talk('Hello! Have we met? I’m a game. I can’t quite remember the rules.');await next('Then let’s find out')}
- talk(rules.prize?'Again! I remember it now. You hide some marbles, I guess how many.':'You hide some marbles. I guess how many. If I’m wrong, you move that many.');
+ talk(rules.prize&&!told?'Again! I remember it now. You hide some marbles, I guess how many.':'You hide some marbles. I guess how many. If I’m wrong, you move that many.');
  for(let me=true;;me=!me){await(me?yourGo():hisGo());const w=pos.me>N?'me':pos.him>N?'him':0;if(w)return finish(w)}}
 async function begin(){place();el.me.style.opacity=el.him.style.opacity=0;
- const back=!!rules.prize;
- talk(back?'He’s gone back to sleep. He still remembers your rules.':'This snake is a board game. He’s 5,000 years old, and nobody remembers how to play him.',1);
+ const back=!!rules.prize,differ=back&&word&&KEYS.some(k=>word[k]&&word[k]!==rules[k]);
+ if(word&&!back){rules={...rules,...word};told=true;keep()}
+ talk(told?'This snake is a board game. He’s 5,000 years old, and he’d forgotten how to be played. Then somebody told him.':back?'He’s gone back to sleep. He still remembers your rules.':'This snake is a board game. He’s 5,000 years old, and nobody remembers how to play him.',1);
  await next('Wake him up');board.className.baseVal='awake';ask.innerHTML='';
- if(back){talk('It’s you!');await wait(900);el.me.style.opacity=el.him.style.opacity=1;return play()}
+ if(differ){talk('It’s you! Somebody’s sent word about my rules. They say I’m played another way. Who’s right?');
+  if(await buttons('<p>He’ll believe whatever you say.</p>','two',[['I am',0],['They are',1]])){rules={...rules,...word};keep();talk('They are! Goodness. I’ll learn it all again.')}else talk('You are! I did think so.');ask.innerHTML='';await wait(1700)}
+ if(back){if(!differ){talk('It’s you!');await wait(900)}el.me.style.opacity=el.him.style.opacity=1;return play()}
+ if(told){talk('Oh! A visitor! I know how I’m played! Somebody TOLD me!');await next('Who did?');
+  talk(rules.had>1?`The person before you. And somebody told THEM. That’s ${rules.had} people who’ve had me.`:'The person before you. I liked them.');await next('So how do you go?');
+  el.me.style.opacity=el.him.style.opacity=1;turn('me');look('me');talk('We race from my tail to my head. You’re the red marble. I’m the white one.');await next('And how do we move?');return play()}
  talk('Oh! A visitor! Have you come to PLAY me?');await next('Yes');
  talk('Wonderful! One small problem. I’ve forgotten my rules.');await next('All of them?');
  el.me.style.opacity=el.him.style.opacity=1;turn('me');look('me');
