@@ -17,12 +17,14 @@ html{background:var(--sand) linear-gradient(#1d2350 50%,#efb679 50%);-webkit-tex
 body{margin:0;color:var(--ink);font:1.125rem/1.36 ui-serif,"New York","Iowan Old Style",Georgia,serif;touch-action:manipulation}
 main{position:relative;overflow:hidden;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;
  padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
-header{position:relative;z-index:2;pointer-events:none;text-align:center;color:var(--cream);padding:20px 24px 0;min-height:104px}
+/* on a short phone the sky and the heading give way first, so what you tap stays above the browser's bar */
+header{position:relative;z-index:2;pointer-events:none;text-align:center;color:var(--cream);padding:clamp(10px,(100svh - 540px)*.1,20px) 24px 0;min-height:clamp(74px,74px + (100svh - 560px)*.3,104px)}
 h1{font-size:1.6rem;line-height:1.18;font-weight:600;margin:0;letter-spacing:-.005em}
 header p{margin:6px 0 0;font-size:1.125rem}
-#stage{position:relative;z-index:1;flex:1 1 0;min-height:310px;display:flex}
+#stage{position:relative;z-index:1;flex:1 1 0;min-height:310px;min-height:clamp(216px,100svh - 330px,310px);display:flex}
 #scene{display:block;width:100%;height:100%;overflow:visible;position:absolute;inset:0}
-#say{position:relative;z-index:2;text-align:center;padding:12px 26px 0;min-height:182px;max-width:33rem;width:100%;margin:0 auto}
+#say{position:relative;z-index:2;text-align:center;padding:12px 26px 0;min-height:182px;max-width:33rem;width:100%;margin:0 auto;
+ scroll-margin-bottom:calc(41px + env(safe-area-inset-bottom))}
 h2{font-size:1.34rem;line-height:1.2;margin:0 0 5px;font-weight:650}
 #say p{margin:0;text-wrap:pretty}
 #say h2:focus{outline:none}
@@ -77,6 +79,7 @@ a{color:inherit}
 .up #peek{transform:none;transition-delay:.75s}
 .up.m-dig .spray{opacity:0}
 .spray{transition:opacity .5s}
+@media (orientation:portrait){#stage{min-height:clamp(180px,100svh - 332px,310px)}}
 @media (max-width:420px){#say{padding:12px 16px 0}button{margin-top:5px}}
 @media (min-width:700px) and (min-height:600px){h1{font-size:2rem}header{padding-top:30px}}
 @media (prefers-reduced-motion:reduce){*,*:before,*:after{transition-duration:.01s!important;transition-delay:0s!important;animation:none!important}}
