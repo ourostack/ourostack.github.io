@@ -231,6 +231,26 @@ const mob = [
   art: () => `${shade(52)}<g class="rise" data-down="0">${sit()}</g>`, h: 'The light’s coming back.', p: 'Your sunsets have been getting later since mid‑December. Only by a minute or so a day, but I’ve got the tummy out already.', hit: () => $('#warm').classList.add('on')},
 ];
 
+// They were made for one morning, 30 December 2026. What they've spotted moves on with the year, and nothing changes until noon on 4 January 2027.
+const now = new Date(), day = (now.getMonth() + 1) * 100 + now.getDate(), from = (y, m, d, h = 0) => now >= new Date(y, m - 1, d, h);
+const spot = (id, what) => Object.assign(mob.find(m => m.id === id), what);
+let showers = 'https://www.timeanddate.com/news/astronomy/quadrantid-meteor-shower-2027';
+if (from(2027, 1, 4, 12)) {
+  showers = 'https://www.timeanddate.com/astronomy/meteor-shower/list.html';
+  const peaks = [['Quadrantids', 0, 3], ['Lyrids', 3, 22], ['Eta Aquarids', 4, 5], ['Perseids', 7, 12], ['Orionids', 9, 21], ['Leonids', 10, 17], ['Geminids', 11, 13]];
+  const [name, at] = [0, 1].flatMap(y => peaks.map(([n, m, d]) => [n, new Date(now.getFullYear() + y, m, d)])).find(([, at]) => now < new Date(at.getFullYear(), at.getMonth(), at.getDate() + 1, 12));
+  const when = at.toLocaleDateString('en-US', {month: 'long', day: 'numeric'});
+  spot('stars', (at - now) / 864e5 < 7
+    ? {h: 'Shooting stars on the way.', p: `The ${name} are at their best around ${when}. Find somewhere dark and lie down. I’ll be standing up.`}
+    : {h: 'Just the odd shooting star.', p: `The next big lot are the ${name}, around ${when}. I’m not moving till then.`});
+}
+if (day >= 215 && day < 601) spot('whale', {h: 'Whales. Going home.', p: 'The gray ones have turned round. They’re swimming north up the Pacific coast, and the last to go are the mothers with new babies. I can’t actually see the sea from here.'});
+// a few hundred do stay behind, hence the tail
+if (day >= 601 && day < 1101) spot('whale', {h: 'No whales. I checked.', p: 'The gray ones go up to the Arctic for the summer, to eat. I can’t actually see the sea from here, but I’d have noticed.'});
+if (from(2027, 2, 1)) spot('venus', {p: 'Look east before the Sun’s up. It outshines every star in the night, and it’s mine. I saw it first.'});
+if (from(2027, 6, 20)) spot('venus', {h: 'I’ve lost Venus.', p: 'It swaps between mornings and evenings, and hides near the Sun in between. I’ll find it. I saw it first.', hit: () => {}});
+if (day >= 625 && day < 1213) spot('sun', {h: 'Get it while it lasts.', p: 'Your sunsets have been getting earlier since late June. Only by a minute or two a day, but this tummy won’t warm itself.'});
+
 const NS = 'http://www.w3.org/2000/svg', seen = new Set();
 for (const m of mob) {
   const g = m.el = document.createElementNS(NS, 'g');
@@ -285,7 +305,7 @@ function finish() {
 function truth() {
   page.classList.add('told');
   const a = (u, t) => `<a href="${u}" target="_blank" rel="noopener">${t}</a>`;
-  tell(`<h2 tabindex="-1">Nearly all of it.</h2><p>${a('https://www.nature.com/articles/srep44436', 'The song')}, ${a('https://scienceinschool.org/article/2008/meerkats/', 'eating first')}, ${a('https://pmc.ncbi.nlm.nih.gov/articles/PMC2587792/', 'the lessons')}, ${a('https://earthsky.org/astronomy-essentials/venus-before-sunrise-greatest-elongation/', 'Venus')}, ${a('https://www.timeanddate.com/news/astronomy/quadrantid-meteor-shower-2027', 'the shooting stars')}, ${a('https://www.fisheries.noaa.gov/west-coast/science-data/gray-whales-eastern-north-pacific', 'the whales')}, ${a('https://nssdc.gsfc.nasa.gov/planetary/factsheet/planet_table_british.html', 'the half a million miles')} and ${a('https://earthsky.org/tonight/earliest-sunset-today-but-not-shortest-day/', 'the later sunsets')} are real.</p><p>The stick, we made up. Also the talking.</p>`);
+  tell(`<h2 tabindex="-1">Nearly all of it.</h2><p>${a('https://www.nature.com/articles/srep44436', 'The song')}, ${a('https://scienceinschool.org/article/2008/meerkats/', 'eating first')}, ${a('https://pmc.ncbi.nlm.nih.gov/articles/PMC2587792/', 'the lessons')}, ${a('https://earthsky.org/astronomy-essentials/venus-before-sunrise-greatest-elongation/', 'Venus')}, ${a(showers, 'the shooting stars')}, ${a('https://www.fisheries.noaa.gov/west-coast/science-data/gray-whales-eastern-north-pacific', 'the whales')}, ${a('https://nssdc.gsfc.nasa.gov/planetary/factsheet/planet_table_british.html', 'the half a million miles')} and ${a('https://earthsky.org/tonight/earliest-sunset-today-but-not-shortest-day/', day >= 625 && day < 1213 ? 'the earlier sunsets' : 'the later sunsets')} are real.</p><p>The stick, we made up. Also the talking.</p>`);
   say.querySelector('h2').focus({preventScroll: true});
 }
 

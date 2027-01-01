@@ -49,7 +49,7 @@
     },
     {
       "surface": "meerkats",
-      "flow": "open the link with no explanation, tap all seven meerkats and reach the sunset at the end",
+      "flow": "open the link with no explanation, tap all seven meerkats and reach the sunset at the end, on any day of the year",
       "seats": {
         "a new person": "Readers shown it with no explanation knew what to tap, but a rising sun over words about it going down tripped them. The light now follows the meerkats' day: dawn, brighter with each tap, then a sunset that arrives before its words. The next reader said the finished ending was clearly sunset.",
         "someone on a screen reader or a keyboard": "Every meerkat is a named button, what it says is announced with how many are found, and the ending takes the focus.",
@@ -68,7 +68,8 @@
       ],
       "walked": [
         "walks/meerkats-all-found.png",
-        "walks/meerkats-sunset.png"
+        "walks/meerkats-sunset.png",
+        "walks/meerkats-july-no-whales.png"
       ]
     }
   ]
