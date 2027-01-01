@@ -82,6 +82,15 @@ a{color:inherit}
 @media (orientation:portrait){#stage{min-height:clamp(180px,100svh - 332px,310px)}}
 @media (max-width:420px){#say{padding:12px 16px 0}button{margin-top:5px}}
 @media (min-width:700px) and (min-height:600px){h1{font-size:2rem}header{padding-top:30px}}
+/* a phone on its side: the family on the left, what they say beside them, so nobody has to scroll between taps. The heading bows out at the first tap (still there for screen readers) and comes back for the ending */
+@media (orientation:landscape) and (max-height:500px){
+ main{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto 1fr auto}
+ #stage{grid-area:1/1/4/2;min-height:0}
+ header{grid-area:1/2;min-height:0;padding:10px 16px 0}h1{font-size:1.35rem}header p{margin-top:2px;font-size:1rem}
+ #say{grid-area:2/2;align-self:center;justify-self:center;width:calc(100% - 24px);max-width:25rem;min-height:0;margin:8px 0;padding:10px 16px 12px;background:var(--cream);border-radius:20px;font-size:1rem;line-height:1.3;scroll-margin-bottom:8px}
+ #say p{text-wrap:wrap}h2{font-size:1.2rem;margin-bottom:3px}
+ #paws{grid-area:3/2;padding-bottom:8px}.done #paws{display:none}
+ .begun:not(.done) header,.told header{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%)}}
 @media (prefers-reduced-motion:reduce){*,*:before,*:after{transition-duration:.01s!important;transition-delay:0s!important;animation:none!important}}
 @media (forced-colors:active){button{border:1px solid}}
 </style>
@@ -290,6 +299,7 @@ function tell(html) { say.classList.remove('in'); say.innerHTML = html; void say
 
 function tap(m) {
   if (page.classList.contains('done')) return;
+  page.classList.add('begun');
   const fresh = !seen.has(m.id); seen.add(m.id);
   m.el.classList.add('up');
   m.el.querySelectorAll('[data-down]').forEach(r => r.style.transform = 'none');
