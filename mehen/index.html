@@ -25,6 +25,7 @@ main{max-width:460px;margin:0 auto;min-height:100vh;min-height:100svh;display:fl
 #board{display:block;width:100%;max-height:58vh;max-height:58svh;margin:8px 0 6px;overflow:visible}
 #ask{min-height:126px;display:flex;flex-direction:column;align-items:center;gap:9px;text-align:center}
 #ask p{margin:0;font-weight:700}
+#where{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 #ask small{font-size:15px;opacity:.85;font-weight:500}
 .row{display:flex;gap:9px;justify-content:center;width:100%}
 button{font:inherit;font-weight:700;color:var(--ink);background:var(--gold);border:0;border-radius:16px;min-height:52px;padding:10px 20px;cursor:pointer;box-shadow:0 4px 0 #b9862a}
@@ -87,6 +88,7 @@ details p{margin:0 0 14px}details p:first-of-type{margin-top:8px}details a{color
 <body>
 <main>
  <div id="say" class="story" aria-live="polite"></div>
+ <div id="where" aria-live="polite"></div>
  <svg id="board" class="asleep" viewBox="0 0 400 392" role="img" aria-label="A green snake coiled into a round board game. His tail is at the outside and his head is in the middle. Gold lions sit on some of his spaces."></svg>
  <div id="ask"></div>
 </main>
@@ -181,7 +183,7 @@ async function yourGo(){turn('me');look('me');const g=hisGuess();
  const n=await pick(first?'<p>Hide how many in your fist?</p>':'<p>Hide how many?</p>');first=false;seen.push(n);
  ask.innerHTML='<div class="fist shake" role="img" aria-label="Your closed fist">'+FIST+'</div><small>If I’m wrong, you move '+n+'.</small>';
  talk(any(['Hmm…','Let me think…','Don’t tell me…']));await wait(1000);talk(`Is it ${WORD[g]}?`);await wait(1100);
- ask.innerHTML=`<div class="open" role="img" aria-label="${n} marbles">${[...Array(n)].map((_,i)=>`<b style="animation-delay:${i*60}ms"></b>`).join('')}</div>`;
+ ask.innerHTML=`<div class="open" role="img" aria-label="${n} marble${n>1?'s':''}">${[...Array(n)].map((_,i)=>`<b style="animation-delay:${i*60}ms"></b>`).join('')}</div>`;
  if(g===n){await wait(500);await rightGuess('him',n)}
  else{talk(`${cap(n)}! ${any(['Bother. Off you go.','I was so sure. On you go.','Sneaky. Off you go.','That was my second choice.','You’ve got a very good face for this.'])}`);await wait(1000);await move('me',n)}}
 let firstHis=true;
@@ -220,10 +222,12 @@ async function finish(w){turn();look(w);const me=w==='me';
   catch(e){if(e.name!=='AbortError')$('#on small').innerHTML=`Here’s his link: <a href="${url}">${url}</a>`}};
  const forget=await new Promise(r=>[['Play him again',0],['Make him forget',1]].forEach(([l,x])=>{const b=document.createElement('button');b.textContent=l;b.onclick=()=>r(x);$('#end').append(b)}));
  after.classList.remove('on');document.body.classList.remove('over');if(forget){rules={};keep()}play(forget)}
+// the board is a picture, so say the race out loud for anyone who can't see it
+const race=()=>{const m=N+1-pos.me,h=N+1-pos.him;return m===h?`We’re level, ${m} from my head.`:`You’re ${m} from my head. I’m ${h}.`};
 async function play(forgot){pos={me:0,him:0};first=firstHis=true;passes=0;$('#me .crown').innerHTML=$('#hcrown').innerHTML='';place();look();turn();scrollTo(0,0);
  if(forgot){talk('Hello! Have we met? I’m a game. I can’t quite remember the rules.');await next('Then let’s find out')}
  talk(rules.prize&&!told?'Again! I remember it now. You hide some marbles, I guess how many.':'You hide some marbles. I guess how many. If I’m wrong, you move that many.');
- for(let me=true;;me=!me){await(me?yourGo():hisGo());const w=pos.me>N?'me':pos.him>N?'him':0;if(w)return finish(w)}}
+ for(let me=true;;me=!me){await(me?yourGo():hisGo());const w=pos.me>N?'me':pos.him>N?'him':0;$('#where').textContent=w?'':race();if(w)return finish(w)}}
 async function begin(){place();el.me.style.opacity=el.him.style.opacity=0;
  const back=!!rules.prize,differ=back&&word&&KEYS.some(k=>word[k]&&word[k]!==rules[k]);
  if(word&&!back){rules={...rules,...word};told=true;keep()}
