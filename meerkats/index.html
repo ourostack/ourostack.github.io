@@ -247,8 +247,17 @@ if (from(2027, 1, 4, 12)) {
 if (day >= 215 && day < 601) spot('whale', {h: 'Whales. Going home.', p: 'The gray ones have turned round. They’re swimming north up the Pacific coast, and the last to go are the mothers with new babies. I can’t actually see the sea from here.'});
 // a few hundred do stay behind, hence the tail
 if (day >= 601 && day < 1101) spot('whale', {h: 'No whales. I checked.', p: 'The gray ones go up to the Arctic for the summer, to eat. I can’t actually see the sea from here, but I’d have noticed.'});
-if (from(2027, 2, 1)) spot('venus', {p: 'Look east before the Sun’s up. It outshines every star in the night, and it’s mine. I saw it first.'});
-if (from(2027, 6, 20)) spot('venus', {h: 'I’ve lost Venus.', p: 'It swaps between mornings and evenings, and hides near the Sun in between. I’ll find it. I saw it first.', hit: () => {}});
+// Venus swaps between mornings and evenings, so work out how far it is from the Sun in the sky, in degrees: plus is evenings, minus is mornings
+const venus = (() => {
+  const T = (now - Date.UTC(2000, 0, 1, 12)) / 864e5 / 36525, r = Math.PI / 180;
+  const at = (a, e, L, n, w) => { const M = (L + n * T - w) * r, v = M + 2 * e * Math.sin(M) + 1.25 * e * e * Math.sin(2 * M), R = a * (1 - e * e) / (1 + e * Math.cos(v)); return [R * Math.cos(v + w * r), R * Math.sin(v + w * r)]; };
+  const [vx, vy] = at(.72333, .00678, 181.9797, 58517.8154, 131.6), [ex, ey] = at(1, .01671, 100.4646, 35999.3724, 102.94);
+  const d = Math.atan2(vy - ey, vx - ex) - Math.atan2(-ey, -ex); return Math.atan2(Math.sin(d), Math.cos(d)) / r;
+})();
+if (from(2027, 2, 1)) spot('venus', Math.abs(venus) < 15
+  ? {h: 'I’ve lost Venus.', p: 'It swaps between mornings and evenings, and hides near the Sun in between. I’ll find it. I saw it first.', hit: () => {}}
+  : venus > 0 ? {h: 'Found it! Venus.', p: 'It’s moved to the evenings. Look west once the Sun’s gone down. It still outshines every star in the night, and it’s still mine.'}
+  : {p: 'Look east before the Sun’s up. It outshines every star in the night, and it’s mine. I saw it first.'});
 if (day >= 625 && day < 1213) spot('sun', {h: 'Get it while it lasts.', p: 'Your sunsets have been getting earlier since late June. Only by a minute or two a day, but this tummy won’t warm itself.'});
 
 const NS = 'http://www.w3.org/2000/svg', seen = new Set();
