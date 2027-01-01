@@ -245,6 +245,8 @@ async function begin(){place();el.me.style.opacity=el.him.style.opacity=0;
  talk('Not all! We race from my tail to my head. You’re the red marble. I’m the white one.');await next('And how do we move?');
  play()}
 begin();
+// sw.js keeps a copy of this page, so he opens with no signal
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 </script>
 </body>
 </html>
