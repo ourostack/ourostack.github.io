@@ -261,7 +261,7 @@ const draw=()=>{const g=s=>{const e=document.createElementNS('http://www.w3.org/
 /* he already flicks his tongue out 1.4 s after each blink: on every third one, a plane arrives just then */
 const fly=async()=>{const way=left?1:-1,to=(x,y,k,r)=>`translate(${CX-way*x}px,${CY+y}px) scale(${way*k},${k}) rotate(${r}deg)`;left=!left;
  const mouth=()=>head.classList.contains('up')?4:38;
- if(calm.matches){plane.style.transform=to(0,58,1,0);await wait(1300);plane.style.opacity=gape.style.opacity=1;await wait(900);plane.style.opacity=gape.style.opacity=0;return}
+ if(calm.matches){plane.getAnimations().forEach(a=>a.cancel());plane.style.transform=to(0,58,1,0);await wait(1300);plane.style.opacity=gape.style.opacity=1;await wait(900);plane.style.opacity=gape.style.opacity=0;return}
  plane.animate([{opacity:0,transform:to(168,92,.5,-14)},{opacity:1,transform:to(140,84,1,-14),offset:.2},{opacity:1,transform:to(22,54,1,-10)}],{duration:1400,easing:'ease-out',fill:'forwards'});
  await wait(1050);gape.style.opacity=1;await wait(350);
  plane.animate([{opacity:1,transform:to(22,54,1,-10)},{opacity:1,transform:to(0,mouth(),.15,0),offset:.95},{opacity:0,transform:to(0,mouth(),.1,0)}],{duration:260,easing:'ease-in',fill:'forwards'});
