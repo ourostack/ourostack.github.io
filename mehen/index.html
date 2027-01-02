@@ -248,5 +248,27 @@ begin();
 // sw.js keeps a copy of this page, so he opens with no signal
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 </script>
+<!-- 3 January 2027 only, by the phone's own date: tiny planes fly in and he eats them. A script of its own that only adds
+ pictures, so if it breaks, or on any other day, he's the same as ever. To take it out, delete from here to its </script>. -->
+<script>
+'use strict';
+{const today=()=>new Date().toDateString()==='Sun Jan 03 2027',calm=matchMedia('(prefers-reduced-motion:reduce)');
+const PLANE='<g stroke="#1c1a2e" stroke-width="1.6" stroke-linejoin="round"><path d="M1 -6L-6 -16H-1L10 -6Z" fill="#d99f2b"/><path d="M-18 -4L-24 -17H-17L-8 -6Z" fill="#cf3f2b"/><path d="M-20 -3C-20 -7 -14 -7 -8 -7H10C18 -7 24 -2 24 1C24 5 17 6.500 10 6.500H-9C-16 6.500 -20 2 -20 -3Z" fill="#fbf6e6"/><path d="M4 1.500L-8 15H-1L15 1.500Z" fill="#f2c14e"/></g><path d="M14 -4.800C17.500 -4.200 20 -2.500 21.300 -.8H14Z" fill="#16225c"/><g fill="#16225c"><circle cx="-11" cy="-2.500" r="1.600"/><circle cx="-5" cy="-2.500" r="1.600"/><circle cx="1" cy="-2.500" r="1.600"/><circle cx="7" cy="-2.500" r="1.600"/></g>';
+let blinks=0,left=true,plane,gape;
+const draw=()=>{const g=s=>{const e=document.createElementNS('http://www.w3.org/2000/svg','g');e.innerHTML=s;e.style.opacity=0;return e};
+ plane=g(PLANE);plane.style.pointerEvents='none';head.after(plane); // after his head, so it's over him and under the marbles
+ gape=g('<path d="M-23 27C-12 33 12 33 23 27C21 47 -21 47 -23 27Z" fill="#5a1a2b" stroke="#124a29" stroke-width="2.500" stroke-linejoin="round"/>');$('#tongue').before(gape)};
+/* he already flicks his tongue out 1.4 s after each blink: on every third one, a plane arrives just then */
+const fly=async()=>{const way=left?1:-1,to=(x,y,k,r)=>`translate(${CX-way*x}px,${CY+y}px) scale(${way*k},${k}) rotate(${r}deg)`;left=!left;
+ const mouth=()=>head.classList.contains('up')?4:38;
+ if(calm.matches){plane.getAnimations().forEach(a=>a.cancel());plane.style.transform=to(0,58,1,0);await wait(1300);plane.style.opacity=gape.style.opacity=1;await wait(900);plane.style.opacity=gape.style.opacity=0;return}
+ plane.animate([{opacity:0,transform:to(168,92,.5,-14)},{opacity:1,transform:to(140,84,1,-14),offset:.2},{opacity:1,transform:to(22,54,1,-10)}],{duration:1400,easing:'ease-out',fill:'forwards'});
+ await wait(1050);gape.style.opacity=1;await wait(350);
+ plane.animate([{opacity:1,transform:to(22,54,1,-10)},{opacity:1,transform:to(0,mouth(),.15,0),offset:.95},{opacity:0,transform:to(0,mouth(),.1,0)}],{duration:260,easing:'ease-in',fill:'forwards'});
+ await wait(290);gape.style.opacity=0;
+ const m=$('#mouth');m.style.transformBox='fill-box';m.style.transformOrigin='center';m.animate([{transform:'none'},{transform:'scale(.7,1.5)'},{transform:'none'}],{duration:260,iterations:3})};
+new MutationObserver(([m])=>{const c=board.classList;if(!c.contains('blink')||/\bblink\b/.test(m.oldValue)||head.classList.contains('up')||head.classList.contains('booped')||!today()||blinks++%3)return;
+ if(!plane)draw();fly()}).observe(board,{attributeFilter:['class'],attributeOldValue:true})}
+</script>
 </body>
 </html>
